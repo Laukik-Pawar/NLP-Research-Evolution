@@ -27,3 +27,5 @@ python-dotenv
 
 # Progress tracking
 tqdm
+langdetect
+ollama

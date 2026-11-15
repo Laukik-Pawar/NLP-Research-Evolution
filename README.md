@@ -311,6 +311,24 @@ Planned work includes expanding reviewed annotations, matched-test-set baseline 
 
 No license is implied by this README. Add a `LICENSE` file only after the team agrees on the terms. Confirm that shared datasets, annotations, and report materials can be redistributed before committing them to a public repository.
 
+## 14. Commands to run the code
+
+
+# Clone the repository, including its Git submodule
+git clone --recurse-submodules https://github.com/Laukik-Pawar/NLP-Research-Evolution.git
+cd NLP-Research-Evolution
+
+# Create Python environment
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# Install dependencies
+python -m pip install -r requirements.txt
+python -m pip install langdetect ollama
+
+# Verify existing model results (no API calls)
+python scripts/phase9_recalculate_metrics.py
+
 ---
 
 **Maintainer note:** This README is grounded in the completed midterm work and known file paths. To turn it into a fully tested one-command-from-scratch guide, audit the actual `scripts/` folder, input-data distribution, and `requirements.txt` against a fresh environment.
