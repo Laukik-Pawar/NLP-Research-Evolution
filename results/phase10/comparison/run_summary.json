@@ -1,0 +1,12 @@
+{
+  "untrainable_topic_labels_in_tfidf": [
+    "Syntax and parsing"
+  ],
+  "tfidf_training_papers": 50,
+  "training_label_fixes_other_dropped": [
+    "60277ea4b8c14c57"
+  ],
+  "reference": "frozen",
+  "coverage": {},
+  "phase9_numbers_reproduced": true
+}

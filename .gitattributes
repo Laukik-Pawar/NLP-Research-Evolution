@@ -1,0 +1,3 @@
+# Keep CSV bytes identical across Windows/macOS/Linux so manifest hashes stay valid
+*.csv -text
+*.jsonl -text

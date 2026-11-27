@@ -1,0 +1,9 @@
+sentence_id,year,sentence,claim_label
+P6_0006_S2,2010,It is the first attempt towards a tighter integration of MT systems from different paradigms that both support hierarchical analysis.,Strong
+P6_0058_S2,2013,"We find that the annotation of general/specific on sentence level can be performed reasonably accurately fully automatically, while automatic annotations of communicative goal reveals salient characteristics of journalistic writing but does not align with categories we wish to annotate in future work.",Neutral
+P6_0150_S2,2017,We compare the policy learned by RL with a high-performance baseline policy which has been shown to perform very efficiently (nearly as well as humans) in this dialogue game.,Neutral
+P6_0176_S2,2019,"Deep Learning models are powerful but their hyperparameter selection is often complex and they are expensive to train, and while pre-trained models are available, embeddings trained on general corpora are not necessarily well-suited to domain specific tasks.",Neutral
+P6_0222_S1,2021,"While its performance on automatically discriminating neural fake news surpassed GPT-2 and BERT, Grover could face a variety of adversarial attacks to deceive detection.",Neutral
+P6_0235_S2,2022,Both automatic and human evaluations show that there is still a significant gap between human-written and machine-generated conclusions on echo reports in terms of factuality and overall quality.,Neutral
+P6_0236_S2,2022,"Experiments for different topic counts on three publicly available benchmark datasets show that in most cases, our approach leads to an increase in topic coherence over that of the baselines.",Strong
+P6_0276_S2,2024,"Ultimately, our system achieves a peak accuracy of 76.96% on the test set of the competition, configured using a sentence transformer model integrated with CL methodology.",Neutral

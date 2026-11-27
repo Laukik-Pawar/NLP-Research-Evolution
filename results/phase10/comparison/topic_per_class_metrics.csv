@@ -1,0 +1,76 @@
+system,topic,support,predicted_positive,precision,recall,f1,untrainable_in_baseline
+TF-IDF + LR (threshold 0.5),Machine translation,14,7,1.0,0.5,0.6666666666666666,False
+TF-IDF + LR (threshold 0.5),Summarization,2,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Question answering,2,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Reasoning,1,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Dialogue systems,7,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Information extraction,8,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Sentiment and opinion,3,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Syntax and parsing,5,0,0.0,0.0,0.0,True
+TF-IDF + LR (threshold 0.5),Language modeling,11,1,1.0,0.09090909090909091,0.16666666666666666,False
+TF-IDF + LR (threshold 0.5),Multilingual / low-resource,11,2,1.0,0.18181818181818182,0.3076923076923077,False
+TF-IDF + LR (threshold 0.5),"Fairness, bias and ethics",5,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Evaluation and benchmarks,6,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Multimodal NLP,7,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Speech and spoken language,5,0,0.0,0.0,0.0,False
+TF-IDF + LR (threshold 0.5),Other,8,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Machine translation,14,16,0.75,0.8571428571428571,0.8,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Summarization,2,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Question answering,2,1,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Reasoning,1,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Dialogue systems,7,9,0.5555555555555556,0.7142857142857143,0.625,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Information extraction,8,6,0.5,0.375,0.42857142857142855,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Sentiment and opinion,3,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Syntax and parsing,5,0,0.0,0.0,0.0,True
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Language modeling,11,21,0.42857142857142855,0.8181818181818182,0.5625,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Multilingual / low-resource,11,12,0.4166666666666667,0.45454545454545453,0.43478260869565216,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)","Fairness, bias and ethics",5,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Evaluation and benchmarks,6,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Multimodal NLP,7,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Speech and spoken language,5,0,0.0,0.0,0.0,False
+"TF-IDF + LR (threshold 0.5, top-1 fallback)",Other,8,0,0.0,0.0,0.0,False
+Qwen 2.5 3B zero-shot,Machine translation,14,17,0.7058823529411765,0.8571428571428571,0.7741935483870968,False
+Qwen 2.5 3B zero-shot,Summarization,2,3,0.0,0.0,0.0,False
+Qwen 2.5 3B zero-shot,Question answering,2,2,0.5,0.5,0.5,False
+Qwen 2.5 3B zero-shot,Reasoning,1,6,0.16666666666666666,1.0,0.2857142857142857,False
+Qwen 2.5 3B zero-shot,Dialogue systems,7,3,0.6666666666666666,0.2857142857142857,0.4,False
+Qwen 2.5 3B zero-shot,Information extraction,8,3,0.3333333333333333,0.125,0.18181818181818182,False
+Qwen 2.5 3B zero-shot,Sentiment and opinion,3,0,0.0,0.0,0.0,False
+Qwen 2.5 3B zero-shot,Syntax and parsing,5,3,0.3333333333333333,0.2,0.25,False
+Qwen 2.5 3B zero-shot,Language modeling,11,0,0.0,0.0,0.0,False
+Qwen 2.5 3B zero-shot,Multilingual / low-resource,11,16,0.375,0.5454545454545454,0.4444444444444444,False
+Qwen 2.5 3B zero-shot,"Fairness, bias and ethics",5,0,0.0,0.0,0.0,False
+Qwen 2.5 3B zero-shot,Evaluation and benchmarks,6,2,0.5,0.16666666666666666,0.25,False
+Qwen 2.5 3B zero-shot,Multimodal NLP,7,12,0.5,0.8571428571428571,0.631578947368421,False
+Qwen 2.5 3B zero-shot,Speech and spoken language,5,1,1.0,0.2,0.3333333333333333,False
+Qwen 2.5 3B zero-shot,Other,8,0,0.0,0.0,0.0,False
+Qwen 2.5 3B few-shot,Machine translation,14,14,0.7142857142857143,0.7142857142857143,0.7142857142857143,False
+Qwen 2.5 3B few-shot,Summarization,2,4,0.5,1.0,0.6666666666666666,False
+Qwen 2.5 3B few-shot,Question answering,2,1,0.0,0.0,0.0,False
+Qwen 2.5 3B few-shot,Reasoning,1,4,0.25,1.0,0.4,False
+Qwen 2.5 3B few-shot,Dialogue systems,7,6,0.6666666666666666,0.5714285714285714,0.6153846153846154,False
+Qwen 2.5 3B few-shot,Information extraction,8,4,0.5,0.25,0.3333333333333333,False
+Qwen 2.5 3B few-shot,Sentiment and opinion,3,0,0.0,0.0,0.0,False
+Qwen 2.5 3B few-shot,Syntax and parsing,5,5,0.4,0.4,0.4,False
+Qwen 2.5 3B few-shot,Language modeling,11,1,1.0,0.09090909090909091,0.16666666666666666,False
+Qwen 2.5 3B few-shot,Multilingual / low-resource,11,11,0.5454545454545454,0.5454545454545454,0.5454545454545454,False
+Qwen 2.5 3B few-shot,"Fairness, bias and ethics",5,3,1.0,0.6,0.75,False
+Qwen 2.5 3B few-shot,Evaluation and benchmarks,6,3,0.3333333333333333,0.16666666666666666,0.2222222222222222,False
+Qwen 2.5 3B few-shot,Multimodal NLP,7,6,0.5,0.42857142857142855,0.46153846153846156,False
+Qwen 2.5 3B few-shot,Speech and spoken language,5,2,1.0,0.4,0.5714285714285714,False
+Qwen 2.5 3B few-shot,Other,8,0,0.0,0.0,0.0,False
+Gemini 3.1 Flash Lite zero-shot,Machine translation,14,14,0.8571428571428571,0.8571428571428571,0.8571428571428571,False
+Gemini 3.1 Flash Lite zero-shot,Summarization,2,2,1.0,1.0,1.0,False
+Gemini 3.1 Flash Lite zero-shot,Question answering,2,2,0.5,0.5,0.5,False
+Gemini 3.1 Flash Lite zero-shot,Reasoning,1,5,0.2,1.0,0.3333333333333333,False
+Gemini 3.1 Flash Lite zero-shot,Dialogue systems,7,7,0.7142857142857143,0.7142857142857143,0.7142857142857143,False
+Gemini 3.1 Flash Lite zero-shot,Information extraction,8,16,0.375,0.75,0.5,False
+Gemini 3.1 Flash Lite zero-shot,Sentiment and opinion,3,3,0.6666666666666666,0.6666666666666666,0.6666666666666666,False
+Gemini 3.1 Flash Lite zero-shot,Syntax and parsing,5,8,0.625,1.0,0.7692307692307693,False
+Gemini 3.1 Flash Lite zero-shot,Language modeling,11,12,0.5,0.5454545454545454,0.5217391304347826,False
+Gemini 3.1 Flash Lite zero-shot,Multilingual / low-resource,11,12,0.5833333333333334,0.6363636363636364,0.6086956521739131,False
+Gemini 3.1 Flash Lite zero-shot,"Fairness, bias and ethics",5,4,0.75,0.6,0.6666666666666666,False
+Gemini 3.1 Flash Lite zero-shot,Evaluation and benchmarks,6,23,0.21739130434782608,0.8333333333333334,0.3448275862068966,False
+Gemini 3.1 Flash Lite zero-shot,Multimodal NLP,7,6,0.8333333333333334,0.7142857142857143,0.7692307692307693,False
+Gemini 3.1 Flash Lite zero-shot,Speech and spoken language,5,6,0.8333333333333334,1.0,0.9090909090909091,False
+Gemini 3.1 Flash Lite zero-shot,Other,8,3,1.0,0.375,0.5454545454545454,False

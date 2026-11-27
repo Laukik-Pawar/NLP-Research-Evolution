@@ -1,0 +1,225 @@
+% CS 584 Final Report — DRAFT generated from results/phase10 (27 Nov 2026).
+% Build:  cd reports && latexmk -pdf final_report.tex
+% Every \TEAM{...} box marks content only the team can supply. Search "\TEAM" before submitting.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\graphicspath{{../results/phase10/}}
+\definecolor{todo}{HTML}{B3261E}
+\newcommand{\TEAM}[1]{\par\smallskip\noindent\fcolorbox{todo}{todo!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\color{todo}\textbf{TEAM:} #1}}}
+\newcommand{\TEAMi}[1]{{\color{todo}\textbf{[TEAM: #1]}}}
+\newcommand{\pp}{\,pp}
+
+\title{\textbf{How the Language of NLP Research Changes Over Time}\\[2pt]
+\large CS 584 Natural Language Processing --- Final Project Report}
+\author{Laukik Pawar \quad Shree Shingre \quad Mandar Bavdane \quad Atharva Raut\\
+Stevens Institute of Technology}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We study how NLP research topics and the language used to report findings changed between 2016 and 2025 in 64,583 ACL Anthology abstracts. Comparing 2016--2022 with 2023--2025, keyword indicators show large increases for language modeling (+40.3\pp), benchmarks (+12.0\pp) and reasoning (+10.5\pp), and a decline for machine translation ($-4.2$\pp). These topic shifts survive harmonized venue families, fixed-weight venue standardization, a consistent ACL+EMNLP core, and Benjamini--Hochberg-corrected within-venue tests. The midterm's apparent rise in \emph{strong-claim} language does not: it shrinks from +10.3\pp{} to +5.5\pp{} under fixed venue weights and to +1.7\pp{} within ACL+EMNLP main volumes, and per sentence it is only +1.5\pp, because abstracts grew from 6.0 to 6.7 sentences. Hedging cues rise more robustly (+5.8 to +7.5\pp{} across controls). On a single frozen evaluation set (64 papers, 128 sentences), Gemini~3.1 Flash Lite is the only model that significantly outperforms a TF--IDF baseline for multi-label topic classification (micro-F1 0.624 vs.\ 0.425), while no LLM significantly outperforms a ten-rule lexicon for claim strength (macro-F1 0.42--0.65 vs.\ 0.61). Linking topics and claims, reviewed labels are too sparse to separate topics, and corpus-scale predicted labels suggest small, topic-specific shifts (e.g.\ fewer strong-marked sentences in benchmark papers). \TEAMi{update the last two sentences once the expanded annotation (Section~3.1) is finalized.}
+\end{abstract}
+
+\section{Introduction}
+
+The NLP literature changed rapidly after pretrained and then conversational large language models became widely available. We ask two linked questions: \emph{what} the field writes about, and \emph{how} it writes about its findings---in particular whether claims became stronger or more cautious. Hedging and boosting are well-studied features of scientific writing~\cite{hyland1998}, but surface cue words are ambiguous (``significantly'' can describe a design choice, ``may'' an ability), so counting them risks confusing vocabulary with rhetoric.
+
+\paragraph{Research questions.}
+\textbf{RQ1} Which topics rise or decline between 2016--2022 and 2023--2025?
+\textbf{RQ2} Do hedging and strong-claim language change, and are the changes robust to venue composition and abstract length?
+\textbf{RQ3} How well do a TF--IDF baseline, a rule lexicon, Qwen~2.5~3B~\cite{qwen25} and Gemini~3.1 Flash Lite~\cite{gemini} classify topics and claim strength when evaluated on the \emph{same} examples?
+\textbf{RQ4} Are some topics associated with stronger or more cautious language, and does that change over time?
+
+\paragraph{Contributions beyond the midterm.}
+(i)~a matched, failure-aware comparison of all baselines and LLMs with bootstrap uncertainty;
+(ii)~venue-robustness analyses that fix a venue-identifier inconsistency in the midterm sensitivity check and add fixed-weight standardization;
+(iii)~an abstract-length control showing that the strong-claim trend is largely a measurement artifact;
+(iv)~a topic--claim analysis at two levels whose labels are kept strictly separate;
+(v)~an error audit and a reproducibility package.
+
+\section{Data}
+
+We parse ACL Anthology XML~\cite{acl} into 93,261 records; deduplication, removal of missing/short abstracts and non-English records leaves 67,288 papers (2010--2025). Because 2010--2015 coverage is dominated by a few proceedings, the temporal analyses use 2016--2025 (64,583 papers: 32,223 in 2016--2022 and 32,360 in 2023--2025). Venue coverage is still uneven by year (e.g.\ LREC appears only in even years), which motivates Section~\ref{sec:venue}.
+
+\paragraph{Annotations.} A 15-label multi-label topic taxonomy (``Other'' is exclusive) and a three-class claim scheme (Hedged, Neutral, Strong) were defined on a 50-paper/100-sentence pilot. A stratified pool of 300 papers and 600 sentences (2010--2025, seed 42) was drawn; 64 papers and 128 sentences (two per paper) were reviewed and frozen with SHA-256 hashes. Claim labels are highly imbalanced: 113 Neutral, 13 Strong, 2 Hedged. Project metadata describes these as user-reviewed labels that were initially AI-generated; no independent double annotation has been verified. The pilot's two ``annotator'' files contain identical labels and therefore provide no agreement evidence.
+
+\section{Methods}
+
+\subsection{Annotation expansion protocol}
+\label{sec:annot}
+We built version-2 sheets containing the remaining 236 random-sample papers and 472 sentences, plus a \emph{targeted} pool of 100 candidate sentences (60 hedge-cue, 40 booster-cue; 2016--2025 papers outside every existing sample) to enrich the rare classes. Keywords only nominate candidates; the human label is final, and targeted items are never used for prevalence estimates. Annotator~B independently double-labels a subset (44 papers, 188 sentences, including all targeted sentences) from blind, shuffled sheets. Agreement is measured with Cohen's~$\kappa$~\cite{cohen1960} and a confusion matrix for claims, and with per-label $\kappa$ and mean Jaccard similarity for topics; disagreements are adjudicated and the result is frozen by hash before any model is re-scored.
+
+\TEAM{Annotation status. Report: number of new papers/sentences labelled; who labelled (A, B); claim $\kappa$ (all / random-only / targeted-only) and topic mean Jaccard from \texttt{results/phase10/annotations/annotation\_agreement.csv}; number of adjudicated items; final class counts from \texttt{reference\_v2\_manifest.json}. If labelling is not completed in time, replace this box with one sentence stating that the expanded set was prepared but not annotated, and keep all results below on the frozen 64/128 set.}
+
+\subsection{Classifiers and matched evaluation}
+All systems are scored on the same frozen 64 papers and 128 sentences.
+\textbf{TF--IDF + LR}: word 1--2-gram TF--IDF with one-vs-rest balanced logistic regression~\cite{sklearn}, fitted \emph{only} on the 50 pilot papers (no ID or title overlap with the test set; ``Syntax and parsing'' has no training positives). We report a 0.5 threshold and a pre-specified top-1 fallback for papers with no label above threshold.
+\textbf{Rule lexicon}: the Phase~4 classifier (10 hedge and 8 booster regular expressions; ties map to Neutral).
+\textbf{Majority class}: always Neutral, for context.
+\textbf{LLMs}: saved predictions of Qwen~2.5~3B zero-shot and few-shot ($k{=}3$ pilot development examples, disjoint from the test set) and Gemini~3.1 Flash Lite zero-shot, all at temperature~0; no model was re-run.
+Invalid topic outputs (out-of-taxonomy labels, ``Other'' combined with a topic, API errors) are scored as empty sets, and failed claim outputs as errors, so every item stays in the denominator. We report micro/macro-F1 (topics), accuracy, macro-F1 and per-class F1 (claims), 95\% percentile bootstrap intervals (2,000 resamples), and paired bootstrap differences against the baselines. The script asserts that it reproduces the midterm's independently verified LLM scores exactly.
+
+\subsection{Temporal indicators and robustness}
+\label{sec:venue}
+Topic indicators are regular-expression matches in title+abstract; hedging and strong-claim cues are lexicon matches in the abstract (identical to the midterm). We report annual prevalence with Wilson intervals and the 2023--2025 minus 2016--2022 difference under four treatments:
+(1)~the full corpus;
+(2)~\emph{shared venue families} present with $\geq$30 papers in both periods. Venue families come from Anthology XML filenames; the midterm left pre-2020 identifiers as letters (P19$\to$``p'', D19$\to$``d''), so ACL 2017--19 and ACL 2020+ were treated as different families. We harmonize legacy letters (P$\to$ACL, D$\to$EMNLP, N$\to$NAACL, C$\to$COLING, L$\to$LREC, \dots), which enlarges the shared subset from 45,109 to 53,413 papers;
+(3)~\emph{direct standardization} to fixed venue-family weights (each family's pooled share across both periods);
+(4)~a consistent \emph{ACL+EMNLP main-volume} core (15,960 papers, 2017--2025).
+We also test the change within each of the 10 largest families with Benjamini--Hochberg correction~\cite{bh1995}, and apply the same correction to the 16 midterm period tests.
+\textbf{Length control.} Since a longer abstract has more chances to contain any cue, we compute cue rates per sentence and paper-level rates standardized to a fixed distribution of abstract length (sentence-count strata).
+Model releases (BERT~\cite{bert}, GPT-3~\cite{gpt3}, ChatGPT~\cite{chatgpt}, GPT-4~\cite{gpt4}) are shown as context only; the design does not support causal claims.
+
+\subsection{Topic--claim analysis}
+\textbf{Level A (reviewed):} each reviewed sentence inherits all reviewed topics of its paper (so topic groups overlap); we report claim distributions per topic and period with Wilson intervals and Fisher exact tests with BH correction, and mark any cell with fewer than 10 sentences as exploratory.
+\textbf{Level B (predicted, exploratory):} the rule lexicon labels all 410,759 abstract sentences of the 2016--2025 corpus and keyword indicators assign topics; period changes carry paper-level bootstrap intervals. Level-B labels are stored separately and never mixed with reviewed labels.
+
+\section{Results}
+
+\subsection{RQ3: Matched model comparison}
+
+\begin{table}[t]
+\centering\small
+\caption{All systems on the same frozen reference set. Brackets: 95\% bootstrap CIs. Failures count as errors.}
+\label{tab:models}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Topics (64 papers)} & \multicolumn{3}{c}{Claims (128 sentences)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+System & micro-F1 & macro-F1 & Accuracy & macro-F1 & Strong F1\\
+\midrule
+TF--IDF + LR (threshold 0.5) & 0.190 & 0.076 & -- & -- & --\\
+TF--IDF + LR (top-1 fallback) & 0.425 {\scriptsize[0.33, 0.54]} & 0.190 & -- & -- & --\\
+Rule lexicon & -- & -- & 0.875 & 0.606 {\scriptsize[0.36, 0.77]} & 0.316\\
+Majority class (Neutral) & -- & -- & \textbf{0.883} & 0.313 & 0.000\\
+Qwen 2.5 3B zero-shot & 0.393 {\scriptsize[0.30, 0.48]} & 0.270 & 0.836 & \textbf{0.648} {\scriptsize[0.42, 0.80]} & 0.471\\
+Qwen 2.5 3B few-shot & 0.465 {\scriptsize[0.36, 0.57]} & 0.390 & \textbf{0.883} & 0.611 {\scriptsize[0.45, 0.77]} & \textbf{0.615}\\
+Gemini 3.1 Flash Lite & \textbf{0.624} {\scriptsize[0.54, 0.70]} & \textbf{0.647} & 0.625 & 0.420 {\scriptsize[0.32, 0.54]} & 0.327\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{comparison/claim_confusion_matrices.png}
+\caption{Claim-strength confusion matrices on the same 128 sentences. Gemini's errors are dominated by Neutral$\to$Strong (28) and API failures (10); the lexicon's by Strong$\to$Neutral (10).}
+\label{fig:cm}
+\end{figure}
+
+Table~\ref{tab:models} gives the first paired comparison of all systems. \textbf{Topics:} only Gemini clearly beats the TF--IDF baseline (paired micro-F1 difference +0.20, 95\% CI [+0.08, +0.33]); neither Qwen condition is distinguishable from it. The baseline is handicapped by training on only 50 papers and returns no label above threshold for 55 of 64 papers. \textbf{Claims:} no LLM is distinguishable from the rule lexicon on macro-F1 (paired CIs: Qwen zero-shot +0.04 [$-0.14$, +0.22]; few-shot +0.01 [$-0.20$, +0.21]; Gemini $-0.19$ [$-0.37$, +0.02]). Accuracy is uninformative: always predicting Neutral scores 88.3\%. Qwen few-shot is the only system with Strong-class F1 above 0.5. With two Hedged items, no Hedged-class conclusion is possible.
+
+\subsection{Error analysis}
+Of 64 topic outputs, 17 (Qwen few-shot) and 12 (Qwen zero-shot) violate the output schema---mostly ``Other'' combined with a topic, otherwise invented labels---so Qwen's topic scores are limited by format compliance more than by topic understanding. All 10 Gemini claim failures and 3 topic failures are HTTP 503/504 errors; excluding them as a sensitivity check raises Gemini's claim accuracy to 0.678 but leaves macro-F1 almost unchanged (0.441), so service errors do not explain its weak claim performance. Gemini instead over-reads confidence: 22 of its 28 Neutral$\to$Strong errors contain no booster word (e.g.\ method descriptions). The lexicon shows the opposite failure, missing implicit strong claims (``first attempt'', ``ranked first'', ``+0.92 BLEU''). Eight sentences are misclassified by every LLM; several sit on guideline boundaries (a bare score; a claim about another system). For topics, ``Language modeling'' accounts for most missed labels: the reference assigns it to embedding and topic-model papers whereas the LLMs do not---a taxonomy-definition issue now recorded in the annotation protocol. ``Evaluation and benchmarks'' is the hardest label for every system (best F1 0.34).
+
+\subsection{RQ1--RQ2: Temporal trends and robustness}
+
+\begin{table}[t]
+\centering\small
+\caption{Period change (2023--2025 minus 2016--2022, percentage points) under four venue treatments, and within-family consistency across the 10 largest families (same sign / BH-significant at 0.05).}
+\label{tab:venue}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+Indicator & Full corpus & Shared families & Fixed weights & ACL+EMNLP & Within-family\\
+\midrule
+Language modeling & +40.3 & +41.1 & +38.3 & +46.4 & 10 / 10\\
+Evaluation and benchmarks & +12.0 & +11.7 & +9.5 & +12.8 & 10 / 9\\
+Reasoning & +10.5 & +11.0 & +9.9 & +13.3 & 10 / 10\\
+Multimodal NLP & +4.8 & +5.1 & +4.7 & +5.9 & 10 / 10\\
+Machine translation & $-4.2$ & $-4.4$ & $-3.8$ & $-5.9$ & 8 / 6\\
+Hedging cues & +7.2 & +7.5 & +6.7 & +5.8 & 10 / 10\\
+\textbf{Strong-claim cues} & \textbf{+10.3} & +8.9 & \textbf{+5.5} & \textbf{+1.7} & 10 / 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{temporal/release_milestones.png}
+\caption{Annual indicators for the full corpus (solid) and ACL+EMNLP main volumes (dashed); right panel: claim cues per sentence. Dotted lines mark model releases as context only.}
+\label{fig:annual}
+\end{figure}
+
+\paragraph{Topics are robust.} Table~\ref{tab:venue} shows that the topic shifts keep their sign and magnitude under every venue treatment and are significant within nearly all large families after BH correction. Language modeling is steepest in the ACL+EMNLP core, reaching about 69\% of main-volume papers in 2024--2025 (Figure~\ref{fig:annual}). Machine translation declines everywhere except WMT and SemEval, where it is stable or rises. After BH correction, 13 of the 16 midterm period tests remain significant (summarization, QA and speech do not).
+
+\paragraph{Strong-claim language is not robust.} Fixing venue weights halves the strong-cue increase, and within ACL+EMNLP main volumes prevalence is essentially flat from 2018 (63.8\%) to 2025 (67.0\%). The full-corpus rise is driven by composition---2016 contains almost no ACL/EMNLP main-volume papers and is dominated by LREC'16, COLING'16 and workshops, and LREC uses far fewer strong cues, and LREC itself rises +26\pp{}, its 2024 edition having been held jointly with COLING. Abstracts also grew from 6.0 to 6.7 sentences (136 to 153 words): per sentence, strong cues rose only from 9.1\% to 10.5\% (+1.5\pp) and hedging cues from 3.9\% to 4.9\% (+0.9\pp); standardizing for length reduces the paper-level changes to +7.1\pp{} and +5.6\pp. Hedging rises consistently inside every large family and in the ACL+EMNLP core, so the evidence for \emph{more hedging} is stronger than for \emph{stronger claims}.
+
+\subsection{RQ4: Topic--claim relationships}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{topic_claim/topic_claim_period_comparison.png}
+\caption{(A) Reviewed reference labels by period---all cells exploratory. (B) Corpus-scale change in the share of abstract sentences labelled Strong or Hedged by the rule lexicon, per keyword topic, with 95\% paper-bootstrap CIs.}
+\label{fig:tc}
+\end{figure}
+
+\textbf{Reviewed labels (Level A).} Among topics with at least 10 reviewed sentences, the non-Neutral share ranges from 0/16 (information extraction) and 1/22 (language modeling) to 6/28 (machine translation) and 3/10 (fairness). No difference survives correction (all BH-adjusted $p \geq 0.72$), and no topic$\times$period cell reaches 10 sentences; the period difference overall is also not significant (7/56 vs.\ 4/24 non-Neutral, Fisher $p=0.73$).
+
+\textbf{Predicted labels (Level B, exploratory).} Corpus-wide, the share of sentences the lexicon labels Strong changed by only +0.28\pp{} [0.13, 0.44] and Hedged by $-0.17$\pp. Topics moved in different directions (Figure~\ref{fig:tc}B): strong-marked sentences became rarer in benchmark/evaluation papers ($-1.8$\pp{} [$-2.2$, $-1.4$]) and QA papers ($-1.3$\pp), while speech (+1.5\pp) and multimodal papers (+1.0\pp) moved up; language-modeling sentences did not become more assertive despite the topic's fourfold growth ($-0.3$\pp{} [$-0.7$, 0.0]). These shifts are small and rest on a lexicon with low Strong recall (0.23 on the reference), whose bias may differ by topic; we report them as hypotheses.
+
+\TEAM{If the expanded annotation is finalized: run \texttt{phase10\_matched\_evaluation.py --reference v2} and \texttt{phase10\_topic\_claim\_analysis.py --reference v2}, then add (a) the baseline scores on all v2 items, split into random-sample and targeted items (\texttt{comparison\_v2/baselines\_full\_v2.csv}); (b) LLM scores on the matched v2 subset; (c) the Level-A topic table on random-sample items only (\texttt{topic\_claim\_v2/}). State the new minimum cell sizes.}
+
+\section{Discussion and Limitations}
+
+\textbf{What we can claim.} NLP's topical center shifted decisively toward language modeling, reasoning and evaluation between the two periods, and this is not an artifact of which venues are in the corpus. Hedging vocabulary increased fairly consistently. The headline midterm finding that strong-claim cues rose by ten points is, however, mostly explained by venue composition and longer abstracts; at the sentence level the change is small. Among classifiers, a mid-size API model was clearly better for topic assignment, but neither LLM beat ten regular expressions at judging claim strength on our reference set.
+
+\textbf{Limitations.}
+\emph{Labels:} the reviewed set is small, initially AI-generated, and lacks verified independent agreement; two Hedged examples make rare-class metrics unstable.
+\emph{Proxies:} keyword topics and cue lexicons measure vocabulary, not contextual meaning, and the claim lexicon misses implicit claims.
+\emph{Venue identification} relies on XML filenames; legacy workshop volumes cannot be split, and several venues are biennial.
+\emph{Inference:} tests treat papers as independent; the period split and model-release markers are descriptive, not causal.
+\emph{Reproducibility gaps:} raw model text was not saved for schema-invalid outputs; the exact Phase~6 inference commands and Ollama model digest were not logged (reconstructed commands and an environment-capture script are provided).
+
+\TEAM{If time allows, one sentence on future work beyond the course (e.g.\ fine-tuned claim classifier on the expanded set; section-level rather than abstract-level analysis).}
+
+\section{Conclusion}
+Measured carefully, the language of NLP research changed more in \emph{what} it discusses than in \emph{how strongly} it claims. Topic shifts toward language modeling and reasoning are large and robust; increases in strong-claim vocabulary largely reflect venue mix and longer abstracts; and hedging rose modestly but consistently. Matched evaluation shows that model choice matters for topic labeling but that claim-strength classification remains hard for all tested systems on a small, imbalanced reference set.
+
+\section*{Team Contributions}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Member & Contribution\\
+\midrule
+Laukik Pawar & Data and pipeline: Anthology extraction, cleaning, coverage analysis \TEAMi{final-stage work}\\
+Shree Shingre & Annotation lead: taxonomy, claim guidelines, pilot and annotation sheets \TEAMi{final-stage work}\\
+Mandar Bavdane & Classifiers: TF--IDF and keyword baselines, evaluation scripts \TEAMi{final-stage work}\\
+Atharva Raut & Analysis and reporting: cue-word and temporal analysis, report \TEAMi{final-stage work}\\
+\bottomrule
+\end{tabularx}
+
+\TEAM{Assign the Qwen/Gemini runs, venue sensitivity, and the Phase~10 analyses to members; and add an AI-assistance disclosure that matches the course policy (Phase~10 analysis scripts and this draft were produced with the help of an AI assistant and reviewed by the team).}
+
+\section*{Reproducibility}
+All results are produced by scripts in the repository; Phase~10 analyses need no API key or GPU and run in about two minutes (\texttt{README.md}, Section~7a). Each script verifies the frozen reference hashes and reproduces the midterm Phase~7 counts and Phase~9 model scores exactly before writing outputs. Input and output SHA-256 hashes, seeds and model settings are listed in \texttt{results/phase10/reproducibility\_checklist.md}.
+
+\begin{thebibliography}{99}\small
+\bibitem{acl} Association for Computational Linguistics. \emph{ACL Anthology}. \url{https://aclanthology.org/}.
+\bibitem{bh1995} Y.~Benjamini and Y.~Hochberg. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \emph{Journal of the Royal Statistical Society: Series B}, 57(1):289--300, 1995.
+\bibitem{gpt3} T.~Brown et al. Language models are few-shot learners. In \emph{NeurIPS}, 2020.
+\bibitem{cohen1960} J.~Cohen. A coefficient of agreement for nominal scales. \emph{Educational and Psychological Measurement}, 20(1):37--46, 1960.
+\bibitem{bert} J.~Devlin, M.-W.~Chang, K.~Lee and K.~Toutanova. BERT: Pre-training of deep bidirectional transformers for language understanding. In \emph{NAACL-HLT}, 2019.
+\bibitem{gemini} Google AI for Developers. \emph{Gemini API Documentation}. \url{https://ai.google.dev/gemini-api/docs}. Model used: Gemini 3.1 Flash Lite.
+\bibitem{hyland1998} K.~Hyland. \emph{Hedging in Scientific Research Articles}. John Benjamins, 1998.
+\bibitem{chatgpt} OpenAI. Introducing ChatGPT. Blog post, 30 November 2022.
+\bibitem{gpt4} OpenAI. GPT-4 technical report. arXiv:2303.08774, 2023.
+\bibitem{sklearn} F.~Pedregosa et al. Scikit-learn: Machine learning in Python. \emph{JMLR}, 12:2825--2830, 2011.
+\bibitem{qwen25} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\end{thebibliography}
+
+\end{document}
