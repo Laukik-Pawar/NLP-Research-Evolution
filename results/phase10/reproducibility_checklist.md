@@ -1,12 +1,12 @@
 # Phase 10 Reproducibility Checklist
 
-Generated 2026-11-27 17:58 UTC by `scripts/phase10_reproducibility.py`.
+Generated 2026-11-27 22:47 UTC by `scripts/phase10_reproducibility.py`.
 
 ## 1. Environment used for Phase 10
 
-- [x] Python 3.13.18 (Linux x86_64)
-- [x] pandas 3.0.5
-- [x] numpy 2.5.3
+- [x] Python 3.13.7 (Windows AMD64)
+- [x] pandas 3.1.1
+- [x] numpy 2.5.4
 - [x] scikit-learn 1.9.1
 - [x] scipy 1.18.1
 - [x] matplotlib 3.11.2
@@ -35,32 +35,32 @@ Generated 2026-11-27 17:58 UTC by `scripts/phase10_reproducibility.py`.
 
 ## 4. Frozen reference check
 
-- [x] papers: manifest `5bda5f1bf8c69115…` — raw file `d217e08ef7fdfe37…`, CRLF-normalised `5bda5f1bf8c69115…` → content matches: **True**
-- [x] sentences: manifest `846a5e3df049fede…` — raw file `21d35e2dcb238f8b…`, CRLF-normalised `846a5e3df049fede…` → content matches: **True**
+- [x] papers: manifest `5bda5f1bf8c69115…` — raw file `5bda5f1bf8c69115…`, CRLF-normalised `5bda5f1bf8c69115…` → content matches: **True**
+- [x] sentences: manifest `846a5e3df049fede…` — raw file `846a5e3df049fede…`, CRLF-normalised `846a5e3df049fede…` → content matches: **True**
 - Note: the raw hashes differ only because the checkout has LF line endings. Adding `.gitattributes` (`*.csv -text`) stops Git from rewriting line endings in future.
 
 ## 5. Input hashes (SHA-256)
 
 | File | SHA-256 |
 |---|---|
-| `results/cleaned_corpus.csv` | `262c37037e42faa152bfb00da6f2e29802efbadbaed9be0f57a981f6f8e6e7e4` |
-| `results/phase6/independent_annotation/papers_for_review_annotated.csv` | `d217e08ef7fdfe3704d00d7f955f3a68001366e7a2b09b57ce5eacb18ef0891e` |
-| `results/phase6/independent_annotation/sentences_for_review_annotated.csv` | `21d35e2dcb238f8bf96d69224e602ecebd9718d08ebceaafb13d4b001cca22c2` |
-| `results/phase6/independent_annotation/annotation_manifest.json` | `085949c0fc2b9930883018d98efe3b0d0904d48d94d5b3a658ff32de6d0641ce` |
-| `results/phase3/topics_reviewed.csv` | `6097593084358a4eb71e7862e439a8d4b42cb1807035edff9b7ee9f5f79bb0a3` |
-| `results/phase6/papers_to_annotate.csv` | `b53a463e725493cbd53e44388daf19be95dff2e6334cba55bc3e3b2db0820fc3` |
-| `results/phase6/sentences_to_annotate.csv` | `a47e4e998f2dde44ed8e74be2172d94aa19f9233654ddd515268135322e1e087` |
-| `results/phase7/period_comparison.csv` | `75cf7fc8a8fa24a58dee6efbb53248651e3061708ce65ad01fa7c9a107bfafd5` |
-| `results/phase7/topic_keyword_trends.csv` | `3cfc6b493c907c49c3f8837b2641f8b429ef2bf288d9cb0d25425ef7d427396c` |
-| `results/phase7/claim_cue_trends.csv` | `c7f2aa8293e70fd542dd3a8d792d83019e41297006c26883603a5f3aa1aceaed` |
-| `results/phase8/venue_sensitivity.csv` | `dd2d8f382c4324c7d68a517ba07d975a5fe79b0539b903f55a8caa28fd5424fe` |
+| `results/cleaned_corpus.csv` | `fa0e5be03d360c0ba8c0508552aca7cf6d7c0953749d0f2160a796f3abc84d33` |
+| `results/phase6/independent_annotation/papers_for_review_annotated.csv` | `5bda5f1bf8c69115154b2085ba4347b1f4fce815b4265f8c203910475fec7376` |
+| `results/phase6/independent_annotation/sentences_for_review_annotated.csv` | `846a5e3df049fede5921b21ffe16664a4188827de9ae11f2a7b992addc0c394a` |
+| `results/phase6/independent_annotation/annotation_manifest.json` | `72518de28c33fdbebbbbe9cddbe16caca334f7c25f4967aae16ad5aa20b5cd1a` |
+| `results/phase3/topics_reviewed.csv` | `aee88fe9e554a6fe262be5ef832014691b1bf92f708ec0f4f8678b9d9e88366b` |
+| `results/phase6/papers_to_annotate.csv` | `0d9798e38aa26c9eda14bcaf86b2a503c42b7422bc9698433b90a7f2bd730cc5` |
+| `results/phase6/sentences_to_annotate.csv` | `87520f007044d18104a9ffa36448d836262d1af28bb0e87dfd80073691660d2d` |
+| `results/phase7/period_comparison.csv` | `c9521c14132d8af9e2b738288d3a2a4ed313ae2cbf5f4f7438db42fb43369295` |
+| `results/phase7/topic_keyword_trends.csv` | `f6f81db329d30d0ffcc3ecef10cd45ebe7ce9fc166ae75fe4fd4fb2afb14cf93` |
+| `results/phase7/claim_cue_trends.csv` | `c00f61a9b1622494c63bd625ea43a4e7f617accba005f1f9ea671199dbb49414` |
+| `results/phase8/venue_sensitivity.csv` | `11b12509242dcd44f5636ea41dc92de6c09e994e37b651c3bcd4c591f7a79a15` |
 | `results/phase9/independently_verified_metrics.csv` | `2a7fae6a2b09d4909464e6a8e879638b70103628ae3297194e04d08152d6f7be` |
-| `results/phase6/qwen_zero/zero-shot/qwen2.5_3b/qwen_zero_topic_predictions.csv` | `e808977273e3c40ca9c019f50397b3c8ea6f4e87e77882ef524153d56de6153c` |
-| `results/phase6/qwen_zero/zero-shot/qwen2.5_3b/qwen_zero_claim_predictions.csv` | `3e13b8c84b25f76166bb02ad23324bf740e96df10cf274630d3973e2b20ab9d8` |
-| `results/phase6/qwen_few/few-shot/qwen2.5_3b/qwen_few_topic_predictions.csv` | `a31b55dfa88b7baaeaa28a25b116a5f499e50a7449121275fc3a8e7d29059d2b` |
-| `results/phase6/qwen_few/few-shot/qwen2.5_3b/qwen_few_claim_predictions.csv` | `efd91b568bb0c20c2aeb825c42f14cf49cce14db01d05769ce2877c278ba601f` |
-| `results/phase6/gemini_zero/gemini-3.1-flash-lite/gemini_zero_topic_predictions.csv` | `60410380ec025aac4e1d81ee31714b4f8108bd4d0e11d2b327043230bc3fe302` |
-| `results/phase6/gemini_zero/gemini-3.1-flash-lite/gemini_zero_claim_predictions.csv` | `330e2c65e6b248251fff9000bb9bb41b9c8dad0647b6cb36da9863efd1ab0b6f` |
+| `results/phase6/qwen_zero/zero-shot/qwen2.5_3b/qwen_zero_topic_predictions.csv` | `ddb41da803cd7dcf721f19a5c0c84dd219b2360b63135c52208275e9540e7bc2` |
+| `results/phase6/qwen_zero/zero-shot/qwen2.5_3b/qwen_zero_claim_predictions.csv` | `99905a0785bbb3f8b3b38e95ad63ca0b8c855519b5cfa724addaeb7855dc6392` |
+| `results/phase6/qwen_few/few-shot/qwen2.5_3b/qwen_few_topic_predictions.csv` | `8ed5bc88d3aeaabe76a3e217354980759c6517232f9b7d60ed9f8f2bde17f0bb` |
+| `results/phase6/qwen_few/few-shot/qwen2.5_3b/qwen_few_claim_predictions.csv` | `c6cd9981599c981c2dd98f78524f1dc2863adb14a1f4970c1d42363b0861aa34` |
+| `results/phase6/gemini_zero/gemini-3.1-flash-lite/gemini_zero_topic_predictions.csv` | `4fd3cf1bf08be9182c2e280c47b9148aa486337061e2000f5bc0f81010b792a9` |
+| `results/phase6/gemini_zero/gemini-3.1-flash-lite/gemini_zero_claim_predictions.csv` | `efe63e2244630d799f573b637390912ec03e21d08947a146b01e580e7cf175ad` |
 
 ## 6. Phase 10 commands (run from repo root, in this order)
 
@@ -90,31 +90,31 @@ Built-in checks that make each run fail loudly:
 | `results/phase10/annotations/annotator_A_sentences_blind.csv` | `17f77751eebb3b18e648eb5503ed4385ccdb85b5b0b784766324659bc019b984` |
 | `results/phase10/annotations/annotator_B_papers_blind.csv` | `7d079f3ef87f144d2cfa611c22e4b197bfd5adf65c0ff8539100877a142cbd14` |
 | `results/phase10/annotations/annotator_B_sentences_blind.csv` | `ec7a130422b8ada60df78306fc119cae07c17f0acabab41923a74cf67a0dd107` |
-| `results/phase10/annotations/build_summary.json` | `344fbb0e63a16e7ed929774d8f680a2547dd055fdc792c341b15271cb2834c03` |
+| `results/phase10/annotations/build_summary.json` | `8eadabb354bb639f90733a1813a2c33a2f7086575e5b558f0b13197df65f21c5` |
 | `results/phase10/annotations/papers_reviewed_v2.csv` | `f3ec07abcadeb20477b232afccea84242a81960625a5730eea9780114c18ddd6` |
 | `results/phase10/annotations/sentences_reviewed_v2.csv` | `89a5dadd8f1137634f25110a40b163be187fc27e143ca3be8322aefa567ce8ef` |
 | `results/phase10/comparison/claim_per_class_metrics.csv` | `c316dd3c885a84e756fa69138884c9b7c6cf9c2648864b9aa63f0e202fede116` |
-| `results/phase10/comparison/eval_set_manifest.json` | `cc11e538287d1390638df464530e9124f7228a2aa67abeaa55bf530959207c52` |
+| `results/phase10/comparison/eval_set_manifest.json` | `3945430632c5526bc8fb21094049e9e49f099bb57ad813f2a587c3ea0f46290d` |
 | `results/phase10/comparison/final_model_comparison.csv` | `c3a93166a1959872730459d4963533eddd778cc7fd3f317b7ece70e8baa35dee` |
 | `results/phase10/comparison/paired_bootstrap_differences.csv` | `29ae945944951e55274c572a67f29e609ab5273d8ea7278a6defab72619e3967` |
 | `results/phase10/comparison/rule_claim_predictions.csv` | `79be03e2f3444a4944eb85af8588b918732a2886bc7527f294328f78f96d1c3b` |
-| `results/phase10/comparison/run_summary.json` | `c69f21cebb6d526d0a6c08fd130fe7b4a3f0c5ece31d305fe92272c1d95627ff` |
+| `results/phase10/comparison/run_summary.json` | `b30be4e5c61e87b87d121c0b27faf14df8b5aeb4c0e6de633421321220dab458` |
 | `results/phase10/comparison/tfidf_topic_predictions.csv` | `c30cbebcb4bd24f22b6ff740717e7e347d3cb4ab795d24e76d569036cb7e806f` |
 | `results/phase10/comparison/topic_per_class_metrics.csv` | `4db0dbe07bea16b158fd473f46f6bb3e3aa6d6b643f904f5409c30b861134817` |
 | `results/phase10/error_analysis/claim_items_all_llms_wrong.csv` | `f47750a9c9889cc3448245d4ebd44aab9f22fc7b68718b63e46c80ead45e8ec7` |
 | `results/phase10/error_analysis/error_cases.csv` | `256662a3485fd60f88eee165206a93a616748316c5567ca37711d2cd91888208` |
-| `results/phase10/error_analysis/error_summary.json` | `6f25ed40b3badf33a0b99eace1dc24433da4e9c2e43b5af10a3f291034c25b1d` |
+| `results/phase10/error_analysis/error_summary.json` | `9781519d8a0328653bf0ea1ee376ba96e9eea0108ee02dcbff38ffc726f12712` |
 | `results/phase10/temporal/annual_per_sentence_claim_cues.csv` | `a91915983d0233df6bcab6f86a0807fb55d37f9ec2246b05e64efd803c608b17` |
 | `results/phase10/temporal/annual_trends.csv` | `71c9bb2036e4fcfe1c76065cd9beded4acd430816a63973a098e8afb59394e07` |
 | `results/phase10/temporal/length_adjusted_claim_cues.csv` | `6f029154325676073b2869778edcca49ac7d078fc866312d9e786385a74b304f` |
 | `results/phase10/temporal/period_comparison_bh.csv` | `9a8d52cf521da5a6f4e73980a8f43530f51358239ce7529dff0e429c369dd8c0` |
-| `results/phase10/temporal/run_summary.json` | `b1080901bd06095fbeee257c580ff6cbe69221600b311c8e6a3518291a987ebc` |
+| `results/phase10/temporal/run_summary.json` | `a88a495dc885ba6dd07f4c02f4b0502c29a380f2d75e33f6cfbf23e7df10b506` |
 | `results/phase10/temporal/venue_adjusted_trends.csv` | `329d94524819c1f532ffd0117c255bac3037faa0e925696565f95e55391b3839` |
 | `results/phase10/temporal/venue_family_weights.csv` | `feef76c24269f33d9dc7b94461e42744a2b3af929344cf2a7189e9f82b4f2449` |
 | `results/phase10/temporal/within_family_changes.csv` | `a49933ff95e963d693186d4b36c76f7e0296e5aa9dfd0c10d33b3d639b5e58bf` |
 | `results/phase10/topic_claim/predicted_topic_claim_distribution.csv` | `c1b0ce61a26d142eaf7387a7372003fc71d6be5925b00a95dbd6538b7218a66f` |
 | `results/phase10/topic_claim/reference_exploratory_tests.csv` | `5db1eda8705e2154a6a75a4f0b207a842bdf00accbdaae8814adbd0ceb99edcb` |
-| `results/phase10/topic_claim/run_summary.json` | `ad6a69e42014904a8d02a604c8a844c8d1a6767b6deb39978fa8cded859ff3fe` |
+| `results/phase10/topic_claim/run_summary.json` | `b79dc767eda48231cae7899ec04b2176ed74fed4d2a9bb72e3db842485e9cab5` |
 | `results/phase10/topic_claim/topic_claim_distribution.csv` | `f9b16f99033257d6a284574deae34860f857304564d4bfeefe789a7fe38ac8bc` |
 | `results/phase10/topic_claim/topic_claim_joined.csv` | `12168d333024b30df0968594cd9eadac72684119c09b9f2dcf7df53d77ef6076` |
 | `results/phase10/topic_claim/topic_claim_largest_changes.csv` | `e455d7b04e9fe521e97cfce8e5066322901103f6b600a17205ec22038624e061` |
@@ -125,3 +125,36 @@ PNG figures are omitted because Matplotlib output is not byte-stable across vers
 
 - [x] No API keys in code or outputs. `.env` and `.venv/` are listed in `.gitignore`; `.env.example` holds a placeholder only.
 - [ ] Confirm the licence terms before committing `results/cleaned_corpus.csv` (check the ACL Anthology licence for each year range and keep the attribution).
+
+## Independent Windows Reproduction — November 27, 2026
+
+The Phase 9 and Phase 10 computational experiments were successfully reproduced in the integrated repository.
+
+**Environment**
+- Operating system: Windows 11, AMD64
+- Python: 3.13.7
+- NumPy: 2.5.4
+- Pandas: 3.1.1
+- Scikit-learn: 1.9.1
+- SciPy: 1.18.1
+- Matplotlib: 3.11.2
+- Ollama: 0.40.18
+- GPU acceleration: Not available
+
+**Verification results**
+- Phase 9 model metrics reproduced.
+- Phase 10 matched evaluation reproduced.
+- Topic–claim analysis reproduced.
+- Temporal robustness analysis reproduced.
+- Error analysis reproduced.
+- Both frozen annotation SHA-256 hashes matched exactly.
+- Dependency verification reported no broken requirements.
+- Windows subprocess encoding issue resolved.
+
+Regenerated CSV files differed primarily in line endings. Minor floating-point differences in temporal statistical results did not affect sample counts, significance decisions, or research conclusions.
+
+The original committed research outputs were retained to preserve artifact consistency.
+
+This verification reused saved LLM predictions and did not require new API calls or model inference. It documents the current reproduction environment rather than establishing the historical environment of every original experiment.
+
+Expanded human annotation and fresh-clone verification remain pending.

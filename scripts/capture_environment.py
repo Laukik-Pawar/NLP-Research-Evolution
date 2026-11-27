@@ -23,9 +23,16 @@ PACKAGES = ["pandas", "numpy", "scikit-learn", "scipy", "matplotlib", "seaborn",
 
 def run(cmd):
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        r = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60
+        )
         return (r.stdout or r.stderr).strip()
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return f"unavailable ({type(e).__name__})"
 
 
