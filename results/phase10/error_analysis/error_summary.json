@@ -1,0 +1,90 @@
+{
+  "Qwen 2.5 3B zero-shot": {
+    "topic_issue_counts": {
+      "classification": 42,
+      "schema: 'Other' combined with substantive label": 10,
+      "schema: label outside taxonomy": 2
+    },
+    "claim_issue_counts": {
+      "Strong->Neutral": 5,
+      "Neutral->Strong": 13,
+      "Neutral->Hedged": 3
+    },
+    "claim_sensitivity_excluding_technical_failures": {
+      "accuracy": 0.8359375,
+      "macro_f1": 0.6481141293726793,
+      "failures": 0,
+      "n": 128
+    },
+    "technical_failures_hit_rare_class": {}
+  },
+  "Qwen 2.5 3B few-shot": {
+    "topic_issue_counts": {
+      "classification": 33,
+      "schema: label outside taxonomy": 6,
+      "schema: 'Other' combined with substantive label": 11
+    },
+    "claim_issue_counts": {
+      "Strong->Neutral": 5,
+      "Neutral->Strong": 5,
+      "Neutral->Hedged": 4,
+      "Hedged->Neutral": 1
+    },
+    "claim_sensitivity_excluding_technical_failures": {
+      "accuracy": 0.8828125,
+      "macro_f1": 0.6112781090359566,
+      "failures": 0,
+      "n": 128
+    },
+    "technical_failures_hit_rare_class": {}
+  },
+  "Gemini 3.1 Flash Lite zero-shot": {
+    "topic_issue_counts": {
+      "technical: API unavailable / timeout": 3,
+      "classification": 40,
+      "schema: 'Other' combined with substantive label": 1
+    },
+    "claim_issue_counts": {
+      "Strong->Neutral": 1,
+      "Neutral->Hedged": 8,
+      "Neutral->Strong": 28,
+      "technical": 10,
+      "Strong->Hedged": 1
+    },
+    "claim_sensitivity_excluding_technical_failures": {
+      "accuracy": 0.6779661016949152,
+      "macro_f1": 0.44098011938672615,
+      "failures": 0,
+      "n": 118
+    },
+    "technical_failures_hit_rare_class": {
+      "Neutral": 6,
+      "Strong": 3,
+      "Hedged": 1
+    }
+  },
+  "Rule-based lexicon": {
+    "claim_issue_counts": {
+      "Strong->Neutral": 10,
+      "Neutral->Hedged": 3,
+      "Neutral->Strong": 3
+    }
+  },
+  "TF-IDF + LR (threshold 0.5, top-1 fallback)": {
+    "topic_issue_counts": {
+      "classification": 46
+    }
+  },
+  "topic_labels_most_missed_by_llms": {
+    "Language modeling": 21,
+    "Other": 14,
+    "Multilingual / low-resource": 10,
+    "Information extraction": 9,
+    "Dialogue systems": 8,
+    "Speech and spoken language": 7,
+    "Syntax and parsing": 6,
+    "Machine translation": 5
+  },
+  "claim_items_all_llms_wrong": 8,
+  "raw_outputs_saved_for_invalid_items": false
+}

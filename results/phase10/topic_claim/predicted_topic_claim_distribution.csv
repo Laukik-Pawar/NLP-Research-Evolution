@@ -1,0 +1,31 @@
+label_source,topic,period,papers,sentences,pct_hedged,pct_neutral,pct_strong
+predicted: phase4 rule classifier x phase7 keyword topics,ALL PAPERS,2016-2022,32223,194164,3.3981582579674914,89.45582085247523,7.146020889557281
+predicted: phase4 rule classifier x phase7 keyword topics,ALL PAPERS,2023-2025,32360,216595,3.2318382234123595,89.34001246566172,7.428149310925922
+predicted: phase4 rule classifier x phase7 keyword topics,Machine translation,2016-2022,3293,19345,2.8379426208322562,89.94572240889119,7.216334970276558
+predicted: phase4 rule classifier x phase7 keyword topics,Machine translation,2023-2025,1946,12395,3.146430012101654,89.9314239612747,6.922146026623639
+predicted: phase4 rule classifier x phase7 keyword topics,Summarization,2016-2022,1267,7945,3.15921963499056,88.15607300188798,8.68470736312146
+predicted: phase4 rule classifier x phase7 keyword topics,Summarization,2023-2025,1316,9081,2.730976764673494,89.42847703997357,7.8405461953529345
+predicted: phase4 rule classifier x phase7 keyword topics,Question answering,2016-2022,1846,11977,3.12265174918594,87.07522751941221,9.802120731401853
+predicted: phase4 rule classifier x phase7 keyword topics,Question answering,2023-2025,1851,12887,3.072864126639249,88.42244121983394,8.50469465352681
+predicted: phase4 rule classifier x phase7 keyword topics,Reasoning,2016-2022,1219,7917,3.8272072754831377,87.48263231021852,8.690160414298346
+predicted: phase4 rule classifier x phase7 keyword topics,Reasoning,2023-2025,4622,32603,3.0089255589976385,88.31395883814373,8.677115602858633
+predicted: phase4 rule classifier x phase7 keyword topics,Dialogue systems,2016-2022,950,6121,3.1367423623590915,89.46250612644992,7.400751511190982
+predicted: phase4 rule classifier x phase7 keyword topics,Dialogue systems,2023-2025,688,4658,3.5422928295405756,90.03864319450408,6.419063975955345
+predicted: phase4 rule classifier x phase7 keyword topics,Information extraction,2016-2022,1739,10902,2.9811043845166023,87.89212988442488,9.126765731058521
+predicted: phase4 rule classifier x phase7 keyword topics,Information extraction,2023-2025,1166,8132,2.6561731431382194,88.53910477127398,8.804722085587802
+predicted: phase4 rule classifier x phase7 keyword topics,Sentiment and opinion,2016-2022,1205,7699,2.688660865047409,90.1415768281595,7.16976230679309
+predicted: phase4 rule classifier x phase7 keyword topics,Sentiment and opinion,2023-2025,758,5251,2.6280708436488287,89.69720053323177,7.674728623119406
+predicted: phase4 rule classifier x phase7 keyword topics,Syntax and parsing,2016-2022,652,3820,2.6178010471204187,87.64397905759162,9.738219895287958
+predicted: phase4 rule classifier x phase7 keyword topics,Syntax and parsing,2023-2025,177,1126,3.197158081705151,87.03374777975134,9.769094138543517
+predicted: phase4 rule classifier x phase7 keyword topics,Language modeling,2016-2022,4063,25973,3.5767912832556887,88.07222885303969,8.350979863704616
+predicted: phase4 rule classifier x phase7 keyword topics,Language modeling,2023-2025,17110,118392,3.2704912494087437,88.70869653354957,8.020812217041692
+predicted: phase4 rule classifier x phase7 keyword topics,Multilingual / low-resource,2016-2022,4044,24609,2.61286521191434,90.16213580397415,7.224998984111504
+predicted: phase4 rule classifier x phase7 keyword topics,Multilingual / low-resource,2023-2025,4615,30380,2.781435154707044,90.01316655694536,7.205398288347597
+predicted: phase4 rule classifier x phase7 keyword topics,"Fairness, bias and ethics",2016-2022,1087,6952,5.782508630609897,89.01035673187572,5.207134637514384
+predicted: phase4 rule classifier x phase7 keyword topics,"Fairness, bias and ethics",2023-2025,1954,13596,5.016181229773463,89.90879670491321,5.075022065313328
+predicted: phase4 rule classifier x phase7 keyword topics,Evaluation and benchmarks,2016-2022,3648,23791,2.9717119919297215,86.2132739271153,10.815014080954983
+predicted: phase4 rule classifier x phase7 keyword topics,Evaluation and benchmarks,2023-2025,7539,53228,2.5869842939806116,88.38205455775156,9.03096114826783
+predicted: phase4 rule classifier x phase7 keyword topics,Multimodal NLP,2016-2022,896,5706,2.8391167192429023,89.55485453908167,7.60602874167543
+predicted: phase4 rule classifier x phase7 keyword topics,Multimodal NLP,2023-2025,2445,17170,2.3354688410017475,89.05649388468258,8.608037274315667
+predicted: phase4 rule classifier x phase7 keyword topics,Speech and spoken language,2016-2022,815,5101,2.9209958831601646,91.29582434816703,5.7831797686728095
+predicted: phase4 rule classifier x phase7 keyword topics,Speech and spoken language,2023-2025,777,5106,2.8202115158636896,89.87465726596162,7.305131218174696
