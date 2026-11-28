@@ -1,0 +1,45 @@
+source,task,measure,label,n_items,value,positives_A,positives_B
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,mean_jaccard,ALL,50,1.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,exact_set_match,ALL,50,1.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Machine translation,50,1.0,7.0,7.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Machine translation,50,1.0,7.0,7.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Summarization,50,1.0,3.0,3.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Summarization,50,1.0,3.0,3.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Question answering,50,1.0,6.0,6.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Question answering,50,1.0,6.0,6.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Reasoning,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Reasoning,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Dialogue systems,50,1.0,8.0,8.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Dialogue systems,50,1.0,8.0,8.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Information extraction,50,1.0,8.0,8.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Information extraction,50,1.0,8.0,8.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Sentiment and opinion,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Sentiment and opinion,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Syntax and parsing,50,1.0,0.0,0.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Syntax and parsing,50,,0.0,0.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Language modeling,50,1.0,9.0,9.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Language modeling,50,1.0,9.0,9.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Multilingual / low-resource,50,1.0,9.0,9.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Multilingual / low-resource,50,1.0,9.0,9.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,"Fairness, bias and ethics",50,1.0,2.0,2.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,"Fairness, bias and ethics",50,1.0,2.0,2.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Evaluation and benchmarks,50,1.0,2.0,2.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Evaluation and benchmarks,50,1.0,2.0,2.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Multimodal NLP,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Multimodal NLP,50,1.0,5.0,5.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Speech and spoken language,50,1.0,4.0,4.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Speech and spoken language,50,1.0,4.0,4.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,percent_agreement,Other,50,1.0,3.0,3.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),topic,cohens_kappa,Other,50,1.0,3.0,3.0
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,cohens_kappa,ALL,100,1.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,percent_agreement,ALL,100,1.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Hedged | B=Hedged,100,5.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Hedged | B=Neutral,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Hedged | B=Strong,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Neutral | B=Hedged,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Neutral | B=Neutral,100,77.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Neutral | B=Strong,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Strong | B=Hedged,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Strong | B=Neutral,100,0.0,,
+phase3_pilot_files (A and B are byte-identical in label content — NOT evidence of independent agreement),claim,confusion_count,A=Strong | B=Strong,100,18.0,,
+phase10_v2_double_annotation,status,not_computed,No item has both annotator_A and annotator_B filled in yet,0,,,

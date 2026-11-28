@@ -1,0 +1,3 @@
+system,classification_error,correct,invalid_output_or_other_failure
+Qwen 2.5 3B few-shot,148,552,0
+Qwen 2.5 3B zero-shot,185,514,1

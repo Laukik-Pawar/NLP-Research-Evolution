@@ -1,0 +1,17 @@
+comparison,non_neutral_in,n_in,non_neutral_out,n_out,p_value,p_bh
+Machine translation vs rest,9,86,49,514,0.8433496152001279,1.0
+Summarization vs rest,1,16,57,584,1.0,1.0
+Question answering vs rest,3,18,55,582,0.40398530439361313,1.0
+Reasoning vs rest,2,16,56,584,0.6612815023655827,1.0
+Dialogue systems vs rest,3,34,55,566,1.0,1.0
+Information extraction vs rest,8,76,50,524,0.834966663690216,1.0
+Sentiment and opinion vs rest,7,34,51,566,0.03652759885343089,0.2922207908274471
+Syntax and parsing vs rest,2,38,56,562,0.5676077052733404,1.0
+Language modeling vs rest,9,100,49,500,1.0,1.0
+Multilingual / low-resource vs rest,9,78,49,522,0.538659194650713,1.0
+"Fairness, bias and ethics vs rest",5,16,53,584,0.013506187101327442,0.21609899362123908
+Evaluation and benchmarks vs rest,6,58,52,542,0.815711374922568,1.0
+Multimodal NLP vs rest,4,36,54,564,0.7692173029471538,1.0
+Speech and spoken language vs rest,4,58,54,542,0.639634249806069,1.0
+Other vs rest,9,122,49,478,0.3940713158967948,1.0
+2023-2025 vs 2016-2022 (all topics),13,108,29,264,0.8568900943087062,1.0

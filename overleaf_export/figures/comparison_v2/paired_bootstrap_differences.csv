@@ -1,0 +1,7 @@
+task,metric,system,vs,difference,ci_low,ci_high
+claim,macro_f1,Qwen 2.5 3B zero-shot,Rule-based lexicon,0.04222985346552022,-0.14578068644208236,0.22977095271942333
+topic,micro_f1,Qwen 2.5 3B zero-shot,TF-IDF + LR (top-1 fallback),-0.03236196319018403,-0.15371014049049678,0.0837091042393749
+claim,macro_f1,Qwen 2.5 3B few-shot,Rule-based lexicon,0.005393833128797487,-0.1782851738065698,0.20715359011485066
+topic,micro_f1,Qwen 2.5 3B few-shot,TF-IDF + LR (top-1 fallback),0.04040880503144656,-0.09987466805787548,0.1903147486075424
+claim,macro_f1,Gemini 3.1 Flash Lite zero-shot,Rule-based lexicon,-0.18562932708078173,-0.37362476288854585,0.028060247952464305
+topic,micro_f1,Gemini 3.1 Flash Lite zero-shot,TF-IDF + LR (top-1 fallback),0.19885321100917436,0.07494536461927774,0.32445344268307946

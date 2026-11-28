@@ -1,0 +1,47 @@
+{
+  "reference": {
+    "papers": 64,
+    "sentences": 128,
+    "sentences_2016_2025": 80,
+    "claim_distribution": {
+      "Neutral": 113,
+      "Strong": 13,
+      "Hedged": 2
+    },
+    "min_n_for_detailed": 10
+  },
+  "predicted": {
+    "papers": 64583,
+    "sentences": 410759,
+    "sentences_by_period": {
+      "2023-2025": 216595,
+      "2016-2022": 194164
+    }
+  },
+  "rule_classifier_on_reference": [
+    {
+      "label": "Hedged",
+      "support": 2,
+      "predicted": 5,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714285714285714
+    },
+    {
+      "label": "Neutral",
+      "support": 113,
+      "predicted": 117,
+      "precision": 0.9145299145299145,
+      "recall": 0.9469026548672567,
+      "f1": 0.9304347826086956
+    },
+    {
+      "label": "Strong",
+      "support": 13,
+      "predicted": 6,
+      "precision": 0.5,
+      "recall": 0.23076923076923078,
+      "f1": 0.3157894736842105
+    }
+  ]
+}

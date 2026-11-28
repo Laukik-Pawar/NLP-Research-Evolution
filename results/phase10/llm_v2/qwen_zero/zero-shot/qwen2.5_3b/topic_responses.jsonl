@@ -1,0 +1,336 @@
+{"id": "P6_0001", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0002", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0003", "prediction": ["Summarization", "Information extraction"], "raw": "{\"topics\":[\"Summarization\", \"Information extraction\"]}", "error": ""}
+{"id": "P6_0004", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0007", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0008", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0009", "prediction": null, "raw": "", "error": "Unknown topics: ['Named Entity Recognition']"}
+{"id": "P6_0010", "prediction": null, "raw": "", "error": "Unknown topics: ['Parsing and parsing methods']"}
+{"id": "P6_0011", "prediction": ["Syntax and parsing"], "raw": "{\"topics\":[\"Syntax and parsing\"]}", "error": ""}
+{"id": "P6_0012", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0013", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0014", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0015", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0016", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0018", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0020", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0021", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0022", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0023", "prediction": null, "raw": "", "error": "Unknown topics: ['Incremental NLP']"}
+{"id": "P6_0024", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0025", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0027", "prediction": ["Machine translation", "Speech and spoken language"], "raw": "{\"topics\":[\"Machine translation\", \"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0029", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0030", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0032", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0034", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0035", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0036", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0037", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0038", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0039", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0040", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0041", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0042", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0044", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0045", "prediction": ["Information extraction"], "raw": "{\"topics\":[\"Information extraction\"]}", "error": ""}
+{"id": "P6_0046", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0047", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0049", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0050", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0051", "prediction": ["Syntax and parsing"], "raw": "{\"topics\":[\"Syntax and parsing\"]}", "error": ""}
+{"id": "P6_0052", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0055", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0056", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0057", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0059", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0060", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0061", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0062", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0063", "prediction": null, "raw": "", "error": "Unknown topics: ['Dependency parsing']"}
+{"id": "P6_0064", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0065", "prediction": ["Summarization", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0066", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0069", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0070", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0071", "prediction": ["Speech and spoken language", "Machine translation"], "raw": "{\"topics\":[\"Speech and spoken language\", \"Machine translation\"]}", "error": ""}
+{"id": "P6_0072", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0073", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0074", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0076", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0077", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0078", "prediction": ["Syntax and parsing"], "raw": "{\"topics\":[\"Syntax and parsing\"]}", "error": ""}
+{"id": "P6_0080", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0082", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0083", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0084", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0085", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0086", "prediction": null, "raw": "", "error": "Unknown topics: ['Dependency parsing']"}
+{"id": "P6_0087", "prediction": ["Machine translation", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0089", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0091", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0092", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0093", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0094", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0095", "prediction": ["Syntax and parsing"], "raw": "{\"topics\":[\"Syntax and parsing\"]}", "error": ""}
+{"id": "P6_0097", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0099", "prediction": ["Machine translation", "Reasoning"], "raw": "{\"topics\":[\"Machine translation\",\"Reasoning\"]}", "error": ""}
+{"id": "P6_0100", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0102", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0103", "prediction": ["Multimodal NLP", "Information extraction"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Information extraction\"]}", "error": ""}
+{"id": "P6_0104", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0105", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0106", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0107", "prediction": null, "raw": "", "error": "Unknown topics: ['Mathematics and logic']"}
+{"id": "P6_0108", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0109", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0110", "prediction": ["Summarization", "Reasoning", "Language modeling", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Summarization\",\"Reasoning\",\"Language modeling\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0111", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0112", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0114", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0115", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0116", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0118", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0120", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0121", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0123", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0124", "prediction": ["Information extraction"], "raw": "{\"topics\":[\"Information extraction\"]}", "error": ""}
+{"id": "P6_0126", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0127", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0128", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0129", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0130", "prediction": ["Sentiment and opinion"], "raw": "{\"topics\":[\"Sentiment and opinion\"]}", "error": ""}
+{"id": "P6_0131", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0132", "prediction": ["Machine translation", "Summarization", "Question answering", "Reasoning", "Dialogue systems", "Information extraction", "Sentiment and opinion", "Syntax and parsing", "Language modeling", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\",\"Summarization\",\"Question answering\",\"Reasoning\",\"Dialogue systems\",\"Information extraction\",\"Sentiment and opinion\",\"Syntax and parsing\",\"Language modeling\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0133", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0135", "prediction": ["Machine translation", "Syntax and parsing", "Language modeling"], "raw": "{\"topics\":[\"Machine translation\",\"Syntax and parsing\",\"Language modeling\"]}", "error": ""}
+{"id": "P6_0137", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0138", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0139", "prediction": ["Machine translation", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\", \"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0140", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0141", "prediction": null, "raw": "", "error": "Unknown topics: ['Emotion and sentiment analysis']"}
+{"id": "P6_0142", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0143", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0144", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0146", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0147", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0148", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0149", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0151", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0152", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0153", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0154", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0155", "prediction": ["Sentiment and opinion"], "raw": "{\"topics\":[\"Sentiment and opinion\"]}", "error": ""}
+{"id": "P6_0157", "prediction": ["Language modeling", "Summarization", "Question answering", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Language modeling\", \"Summarization\", \"Question answering\", \"Multilingual / low-resource\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0158", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0159", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0161", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0163", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0165", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0166", "prediction": ["Sentiment and opinion"], "raw": "{\"topics\":[\"Sentiment and opinion\"]}", "error": ""}
+{"id": "P6_0167", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0168", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0169", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0170", "prediction": ["Machine translation", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0171", "prediction": ["Syntax and parsing"], "raw": "{\"topics\":[\"Syntax and parsing\"]}", "error": ""}
+{"id": "P6_0172", "prediction": ["Machine translation", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0173", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0175", "prediction": ["Sentiment and opinion"], "raw": "{\"topics\":[\"Sentiment and opinion\"]}", "error": ""}
+{"id": "P6_0178", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0179", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0180", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0181", "prediction": ["Machine translation", "Multimodal NLP"], "raw": "{\"topics\":[\"Machine translation\", \"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0182", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0183", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0184", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0185", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0187", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0188", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0189", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0190", "prediction": ["Summarization", "Reasoning", "Language modeling"], "raw": "{\"topics\":[\"Summarization\", \"Reasoning\", \"Language modeling\"]}", "error": ""}
+{"id": "P6_0192", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0193", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0194", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0197", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0198", "prediction": ["Summarization", "Multimodal NLP", "Speech and spoken language"], "raw": "{\"topics\":[\"Summarization\", \"Multimodal NLP\", \"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0200", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0201", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0202", "prediction": ["Multimodal NLP", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0203", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0204", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0205", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0206", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0207", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0208", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0209", "prediction": ["Dialogue systems"], "raw": "{\"topics\":[\"Dialogue systems\"]}", "error": ""}
+{"id": "P6_0210", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0213", "prediction": null, "raw": "", "error": "Unknown topics: ['Machine translation', 'Contrastive learning', 'Coreference resolution']"}
+{"id": "P6_0215", "prediction": ["Multilingual / low-resource", "Reasoning"], "raw": "{\"topics\":[\"Multilingual / low-resource\",\"Reasoning\"]}", "error": ""}
+{"id": "P6_0216", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0217", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0218", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0219", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0220", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0221", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0223", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0224", "prediction": ["Machine translation", "Multimodal NLP"], "raw": "{\"topics\":[\"Machine translation\",\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0225", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0226", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0227", "prediction": ["Sentiment and opinion"], "raw": "{\"topics\":[\"Sentiment and opinion\"]}", "error": ""}
+{"id": "P6_0228", "prediction": ["Information extraction"], "raw": "{\"topics\":[\"Information extraction\"]}", "error": ""}
+{"id": "P6_0229", "prediction": ["Language modeling"], "raw": "{\"topics\":[\"Language modeling\"]}", "error": ""}
+{"id": "P6_0230", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0231", "prediction": ["Machine translation", "Summarization", "Question answering", "Reasoning", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\",\"Summarization\",\"Question answering\",\"Reasoning\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0232", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0233", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0234", "prediction": ["Summarization", "Information extraction", "Sentiment and opinion", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\",\"Information extraction\",\"Sentiment and opinion\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0237", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0238", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0240", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0241", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0243", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0244", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0245", "prediction": ["Machine translation", "Multilingual / low-resource", "Fairness, bias and ethics", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\",\"Multilingual / low-resource\",\"Fairness, bias and ethics\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0246", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0247", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0248", "prediction": ["Summarization", "Reasoning", "Machine translation", "Multilingual / low-resource", "Multimodal NLP"], "raw": "{\"topics\":[\"Summarization\",\"Reasoning\",\"Machine translation\",\"Multilingual / low-resource\",\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0249", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0250", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P6_0252", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P6_0253", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0254", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0255", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0256", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0257", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0260", "prediction": null, "raw": "", "error": "Unknown topics: ['Slot filling', 'Unsupervised learning', 'Language models', 'Natural Language Understanding', 'Task-oriented Dialogue Systems']"}
+{"id": "P6_0261", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0262", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0264", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0266", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0267", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0269", "prediction": ["Summarization", "Reasoning", "Language modeling", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\", \"Reasoning\", \"Language modeling\", \"Multilingual / low-resource\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0270", "prediction": ["Dialogue systems"], "raw": "{\"topics\":[\"Dialogue systems\"]}", "error": ""}
+{"id": "P6_0271", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0272", "prediction": ["Multilingual / low-resource", "Fairness, bias and ethics", "Evaluation and benchmarks", "Machine translation"], "raw": "{\"topics\":[\"Multilingual / low-resource\", \"Fairness, bias and ethics\", \"Evaluation and benchmarks\", \"Machine translation\"]}", "error": ""}
+{"id": "P6_0273", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0274", "prediction": ["Machine translation", "Multimodal NLP"], "raw": "{\"topics\":[\"Machine translation\",\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0275", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0277", "prediction": ["Fairness, bias and ethics"], "raw": "{\"topics\":[\"Fairness, bias and ethics\"]}", "error": ""}
+{"id": "P6_0278", "prediction": ["Multilingual / low-resource", "Speech and spoken language"], "raw": "{\"topics\":[\"Multilingual / low-resource\", \"Speech and spoken language\"]}", "error": ""}
+{"id": "P6_0279", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P6_0280", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0281", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0283", "prediction": null, "raw": "", "error": "Unknown topics: ['Multilingual / low-resource; Fairness, bias and ethics']"}
+{"id": "P6_0284", "prediction": ["Machine translation", "Summarization", "Question answering", "Evaluation and benchmarks", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\", \"Summarization\", \"Question answering\", \"Evaluation and benchmarks\", \"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0287", "prediction": ["Multimodal NLP", "Reasoning"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Reasoning\"]}", "error": ""}
+{"id": "P6_0288", "prediction": ["Multimodal NLP", "Reasoning"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Reasoning\", \"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0289", "prediction": ["Multimodal NLP", "Reasoning", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Reasoning\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0290", "prediction": null, "raw": "", "error": "Unknown topics: ['Safety and Ethics']"}
+{"id": "P6_0291", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0292", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P6_0293", "prediction": null, "raw": "", "error": "Unknown topics: ['Fine-grained transfer learning', 'Harmful content detection', 'Label-specific soft prompt tuning', 'Knowledge transfer', 'Multilingual NLP']"}
+{"id": "P6_0295", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P6_0296", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P6_0297", "prediction": ["Machine translation", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\", \"Multilingual / low-resource\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0298", "prediction": ["Machine translation", "Summarization", "Question answering", "Reasoning", "Dialogue systems", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\",\"Summarization\",\"Question answering\",\"Reasoning\",\"Dialogue systems\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P6_0299", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0001", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P10T_0002", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0003", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0004", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0005", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0006", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0007", "prediction": null, "raw": "", "error": "Unknown topics: ['Ethics and morality']"}
+{"id": "P10T_0008", "prediction": ["Dialogue systems"], "raw": "{\"topics\":[\"Dialogue systems\"]}", "error": ""}
+{"id": "P10T_0009", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0010", "prediction": null, "raw": "", "error": "Unknown topics: ['Incremental NLP', 'Graph-based NLP', 'Dependency Parsing']"}
+{"id": "P10T_0011", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0012", "prediction": ["Summarization", "Reasoning", "Information extraction", "Multimodal NLP"], "raw": "{\"topics\":[\"Summarization\", \"Reasoning\", \"Information extraction\", \"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0013", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0014", "prediction": ["Summarization", "Reasoning", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\",\"Reasoning\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0015", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0016", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0017", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P10T_0018", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0019", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0020", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0021", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P10T_0022", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0023", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0024", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P10T_0025", "prediction": ["Question answering"], "raw": "{\"topics\":[\"Question answering\"]}", "error": ""}
+{"id": "P10T_0026", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0027", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0028", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0029", "prediction": ["Machine translation"], "raw": "{\"topics\":[\"Machine translation\"]}", "error": ""}
+{"id": "P10T_0030", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0031", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0032", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P10T_0033", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0034", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0035", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0036", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P10T_0037", "prediction": ["Multilingual / low-resource", "Fairness, bias and ethics", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multilingual / low-resource\",\"Fairness, bias and ethics\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0038", "prediction": ["Multimodal NLP", "Multilingual / low-resource", "Reasoning", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Multilingual / low-resource\", \"Reasoning\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0039", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0040", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0041", "prediction": ["Summarization", "Reasoning", "Machine translation", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\", \"Reasoning\", \"Machine translation\", \"Multilingual / low-resource\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0042", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0043", "prediction": null, "raw": "", "error": "Unknown topics: ['Summarization', 'Reasoning', 'Language modeling', 'Few-shot learning']"}
+{"id": "P10T_0044", "prediction": ["Speech and spoken language"], "raw": "{\"topics\":[\"Speech and spoken language\"]}", "error": ""}
+{"id": "P10T_0045", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0046", "prediction": ["Evaluation and benchmarks"], "raw": "{\"topics\":[\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0047", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0048", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0049", "prediction": ["Multimodal NLP", "Speech and spoken language", "Reasoning", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Speech and spoken language\", \"Reasoning\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0050", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0051", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0052", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0053", "prediction": ["Summarization", "Reasoning", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Summarization\",\"Reasoning\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0054", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0055", "prediction": ["Machine translation", "Summarization", "Question answering", "Reasoning", "Dialogue systems", "Multimodal NLP", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\",\"Summarization\",\"Question answering\",\"Reasoning\",\"Dialogue systems\",\"Multimodal NLP\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0056", "prediction": ["Multilingual / low-resource", "Machine translation", "Summarization", "Sentiment and opinion"], "raw": "{\"topics\":[\"Multilingual / low-resource\", \"Machine translation\", \"Summarization\", \"Sentiment and opinion\"]}", "error": ""}
+{"id": "P10T_0057", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0058", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0059", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0060", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0061", "prediction": ["Multimodal NLP", "Machine translation", "Information extraction"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Machine translation\", \"Information extraction\"]}", "error": ""}
+{"id": "P10T_0062", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0063", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0064", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0065", "prediction": ["Summarization", "Machine translation"], "raw": "{\"topics\":[\"Summarization\",\"Machine translation\"]}", "error": ""}
+{"id": "P10T_0066", "prediction": ["Summarization"], "raw": "{\"topics\":[\"Summarization\"]}", "error": ""}
+{"id": "P10T_0067", "prediction": ["Machine translation", "Multilingual / low-resource"], "raw": "{\"topics\":[\"Machine translation\",\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0068", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0069", "prediction": ["Dialogue systems"], "raw": "{\"topics\":[\"Dialogue systems\"]}", "error": ""}
+{"id": "P10T_0070", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0071", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0072", "prediction": ["Machine translation", "Summarization", "Question answering", "Reasoning", "Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Machine translation\",\"Summarization\",\"Question answering\",\"Reasoning\",\"Multilingual / low-resource\",\"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0073", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0074", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0075", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0076", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0077", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0078", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0079", "prediction": ["Multilingual / low-resource", "Evaluation and benchmarks"], "raw": "{\"topics\":[\"Multilingual / low-resource\", \"Evaluation and benchmarks\"]}", "error": ""}
+{"id": "P10T_0080", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0081", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0082", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0083", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0084", "prediction": ["Multimodal NLP", "Machine translation", "Evaluation and benchmarks", "Reasoning"], "raw": "{\"topics\":[\"Multimodal NLP\", \"Machine translation\", \"Evaluation and benchmarks\", \"Reasoning\"]}", "error": ""}
+{"id": "P10T_0085", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0086", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0087", "prediction": null, "raw": "", "error": "Unknown topics: ['Event extraction']"}
+{"id": "P10T_0088", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0089", "prediction": null, "raw": "", "error": "Other must not coexist with substantive topics"}
+{"id": "P10T_0090", "prediction": ["Reasoning"], "raw": "{\"topics\":[\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0091", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0092", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0093", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0094", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0095", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0096", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0097", "prediction": ["Multilingual / low-resource"], "raw": "{\"topics\":[\"Multilingual / low-resource\"]}", "error": ""}
+{"id": "P10T_0098", "prediction": ["Machine translation", "Reasoning"], "raw": "{\"topics\":[\"Machine translation\",\"Reasoning\"]}", "error": ""}
+{"id": "P10T_0099", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}
+{"id": "P10T_0100", "prediction": ["Multimodal NLP"], "raw": "{\"topics\":[\"Multimodal NLP\"]}", "error": ""}

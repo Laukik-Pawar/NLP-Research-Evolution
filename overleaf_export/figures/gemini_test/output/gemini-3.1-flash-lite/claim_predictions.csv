@@ -1,0 +1,4 @@
+﻿sentence_id,paper_id,year,title,sentence,claim_label,predicted_label,error,raw_response
+P6_0001_S1,P6_0001,2010,A Large List of Confusion Sets for Spellchecking Assessed Against a Corpus of Real-word Errors,Much of the research using this approach has suffered from two weaknesses.,Neutral,Strong,,"{""label"": ""Strong""}"
+P6_0001_S2,P6_0001,2010,A Large List of Confusion Sets for Spellchecking Assessed Against a Corpus of Real-word Errors,"We describe the creation of a realistically sized list of confusion sets, then the assembling of a corpus of real-word errors, and then we assess the potential of that list in relation to that corpus.",Neutral,Neutral,,"{""label"": ""Neutral""}"
+P6_0002_S1,P6_0002,2010,Corpus-based Semantics of Concession: Where do Expectations Come from?,"In this paper, we discuss our analysis and resulting new annotations of Penn Discourse Treebank (PDTB) data tagged as Concession.",Neutral,Neutral,,"{""label"": ""Neutral""}"

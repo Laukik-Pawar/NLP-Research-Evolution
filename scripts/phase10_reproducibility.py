@@ -28,9 +28,42 @@ INPUTS = [C.ROOT / "cleaned_corpus.csv", C.REF_PAPERS, C.REF_SENTS, C.MANIFEST,
           C.ROOT / "phase8/venue_sensitivity.csv", C.ROOT / "phase9/independently_verified_metrics.csv"]
 for v in C.LLM_FILES.values():
     INPUTS += [v["topics"], v["claims"]]
-OUTPUTS = sorted(p for p in C.P10.rglob("*") if p.is_file() and p.suffix in (".csv", ".json")
-                 and p.name != "reproducibility_checklist.md")
+# Expanded reference inputs
+INPUTS += [
+    C.V2_PAPERS,
+    C.V2_SENTS,
+    C.V2_MANIFEST,
+    C.ROOT / "phase5/split/dev_topics.csv",
+    C.ROOT / "phase5/split/dev_claims.csv",
+]
+
+# Expanded Qwen prediction inputs
+for name, directory in C.LLM_FILES_V2.items():
+    if name.startswith("Qwen"):
+        INPUTS += [
+            directory / "topic_predictions.csv",
+            directory / "claim_predictions.csv",
+        ]
+
+# Exclude temporary and incomplete experiments
+EXCLUDED_DIRS = {
+    "annotations_backup",
+    "gemini_test",
+    "gemini_zero",
+    "comparison_v2",
+}
+
+OUTPUTS = sorted(
+    p for p in C.P10.rglob("*")
+    if p.is_file()
+    and p.suffix in (".csv", ".json")
+    and not EXCLUDED_DIRS.intersection(
+        p.relative_to(C.P10).parts
+    )
+)
+
 frozen = C.verify_frozen_reference()
+v2_manifest = C.verify_v2_manifest()
 
 L = []
 w = L.append
@@ -86,6 +119,24 @@ w("- the Phase 9 verified LLM metrics are reproduced to within 1e-6;")
 w("- the Phase 7 annual keyword counts are reproduced exactly;")
 w("- there is no paper-ID or title overlap between TF-IDF training papers and evaluation papers;")
 w("- the reference labels inside each saved prediction file equal the frozen reference.\n")
+w("## Expanded v2 evaluation\n")
+w("- [x] Expanded frozen reference manifest verified.")
+w("- [x] Reference contains 400 papers and 700 sentences.")
+w("- [x] Both Qwen configurations evaluated on identical items.")
+w("- [x] Expanded error analysis completed.")
+w("- Labels are AI-assisted and human-reviewed by one annotator.")
+w("- Independent inter-annotator agreement was not established.")
+w("- Expanded Gemini inference was discontinued due to API reliability issues.")
+w("- Historical Gemini results are retained separately.")
+w("- Temporary backups and incomplete experiments are excluded from final output hashes.\n")
+
+w("### Reproduce expanded evaluation from saved predictions\n")
+w("```bash")
+w("python scripts/phase10_matched_evaluation.py --reference v2 --qwen-only")
+w("python scripts/phase10_topic_claim_analysis.py --reference v2")
+w("python scripts/phase10_error_analysis_v2.py")
+w("python scripts/phase10_reproducibility.py")
+w("```\n")
 w("## 7. Output hashes (SHA-256)\n")
 w("| File | SHA-256 |\n|---|---|")
 for p in OUTPUTS:

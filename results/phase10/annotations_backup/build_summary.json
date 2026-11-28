@@ -1,0 +1,42 @@
+{
+  "papers_total": 400,
+  "sentences_total": 700,
+  "papers_by_status": {
+    "pending": 336,
+    "reviewed_phase6_frozen": 64
+  },
+  "sentences_by_status": {
+    "pending": 572,
+    "reviewed_phase6_frozen": 128
+  },
+  "sentences_by_selection": {
+    "random_stratified_phase6": 600,
+    "targeted_keyword_hedge": 60,
+    "targeted_keyword_strong": 40
+  },
+  "double_annotate_papers": 44,
+  "double_annotate_sentences": 188,
+  "targeted_candidate_pool_sizes": [
+    {
+      "selection_method": "targeted_keyword_hedge",
+      "period": "2016-2022",
+      "n": 6547
+    },
+    {
+      "selection_method": "targeted_keyword_hedge",
+      "period": "2023-2025",
+      "n": 6957
+    },
+    {
+      "selection_method": "targeted_keyword_strong",
+      "period": "2016-2022",
+      "n": 13774
+    },
+    {
+      "selection_method": "targeted_keyword_strong",
+      "period": "2023-2025",
+      "n": 16009
+    }
+  ],
+  "seed": 42
+}

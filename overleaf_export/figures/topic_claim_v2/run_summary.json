@@ -1,0 +1,11 @@
+{
+  "reference": "v2 (random-sample items only)",
+  "sentences_used": 600,
+  "papers_used": 300,
+  "claim_distribution": {
+    "Neutral": 542,
+    "Hedged": 33,
+    "Strong": 25
+  },
+  "min_n_for_detailed": 10
+}

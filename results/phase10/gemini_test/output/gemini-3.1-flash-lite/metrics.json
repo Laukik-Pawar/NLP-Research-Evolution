@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "mode": "zero-shot",
+  "temperature": 0,
+  "topic": {
+    "evaluated": 2,
+    "failed": 0,
+    "invalid_output_rate": 0.0,
+    "micro_f1": 0.4,
+    "macro_f1": 0.06666666666666667
+  },
+  "claim": {
+    "evaluated": 3,
+    "failed": 0,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.26666666666666666
+  },
+  "annotation_provenance": "Human-reviewed AI-generated labels; not independent human ground truth.",
+  "note": "Topic failures count as empty predictions. Claim failures are excluded from claim F1 and separately reported."
+}

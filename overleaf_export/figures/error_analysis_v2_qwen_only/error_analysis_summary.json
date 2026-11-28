@@ -1,0 +1,14 @@
+{
+  "reference": "v2",
+  "papers": 400,
+  "sentences": 700,
+  "models": [
+    "Qwen 2.5 3B zero-shot",
+    "Qwen 2.5 3B few-shot"
+  ],
+  "topic_prediction_records": 800,
+  "claim_prediction_records": 1400,
+  "gemini_included": false,
+  "topic_correctness_definition": "Exact label-set match",
+  "annotation_provenance": "Human-reviewed AI-assisted labels; not independent human ground truth."
+}

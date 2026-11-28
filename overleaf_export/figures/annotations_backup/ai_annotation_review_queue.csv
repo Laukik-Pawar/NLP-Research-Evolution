@@ -1,0 +1,103 @@
+record_type,record_id,proposed_label,alternative_label,review_priority,reason_for_uncertainty
+paper,P6_0093,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0063,Language modeling; Information extraction; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0139,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0042,Language modeling; Question answering; Reasoning,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0012,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0094,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0097,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0031,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0042,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0231,Language modeling; Information extraction; Summarization,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0151,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0037,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0148,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0099,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0071,Speech and spoken language; Language modeling; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P10T_0093,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0108,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0290,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0083,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0158,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0142,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0146,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0221,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0055,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0002,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0140,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0020,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0296,Machine translation; Reasoning; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0120,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0039,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0226,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0013,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0281,Language modeling; Information extraction; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P10T_0011,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0105,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0208,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0118,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0089,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0126,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0087,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0030,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0225,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0004,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0283,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0049,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0005,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0215,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0075,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0069,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0096,Language modeling; Dialogue systems; Evaluation and benchmarks,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P10T_0047,Language modeling; Reasoning; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0095,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0107,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0289,Language modeling; Question answering; Reasoning,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0233,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0077,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0015,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0065,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0123,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0085,Language modeling; Question answering; Reasoning; Multimodal NLP,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P10T_0027,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0181,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0045,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0001,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0070,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0054,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0272,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0127,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0192,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0061,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0065,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0036,Machine translation; Speech and spoken language; Evaluation and benchmarks,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0007,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0041,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0080,Language modeling; Question answering; Syntax and parsing,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0178,Dialogue systems; Question answering; Reasoning,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0172,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0201,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0001,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0071,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0016,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0092,Language modeling; Question answering; Reasoning; Multimodal NLP,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P6_0116,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0241,Language modeling; Sentiment and opinion; Multilingual / low-resource,,High,3+ labels assigned; verify only primary research contributions (avoid incidental mentions)
+paper,P10T_0078,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P10T_0022,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0167,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0128,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0111,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+paper,P6_0092,Other,,Medium,Mapped to Other after no clear primary task match; confirm against full taxonomy definitions and paper contribution
+sentence,P6_0200_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0254_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0044_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0014_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0183_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0034_S1,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0152_S2,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0232_S2,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0221_S2,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0224_S2,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0132_S2,Neutral,,Medium,Very short sentence; abstract context used
+sentence,P6_0065_S1,Neutral,,Medium,Very short sentence; abstract context used

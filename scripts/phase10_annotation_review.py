@@ -276,7 +276,7 @@ def agreement():
 
 
 # ------------------------------------------------------------------ finalize
-def finalize():
+def finalize(allow_single=False):
     p = pd.read_csv(PAPERS_V2, keep_default_na=False)
     s = pd.read_csv(SENTS_V2, keep_default_na=False)
     sp = lambda v: sorted({x.strip() for x in str(v).split(";") if x.strip()})
@@ -290,8 +290,12 @@ def finalize():
             p.at[i, "final_topic_labels"] = "; ".join(adj); p.at[i, "final_label_provenance"] = "adjudicated"
         elif a and b and a == b:
             p.at[i, "final_topic_labels"] = "; ".join(a); p.at[i, "final_label_provenance"] = "double_annotated_agreed"
-        elif a and not r.double_annotate:
-            p.at[i, "final_topic_labels"] = "; ".join(a); p.at[i, "final_label_provenance"] = "single_annotator_A"
+        elif a and (not r.double_annotate or allow_single):
+            p.at[i, "final_topic_labels"] = "; ".join(a)
+            p.at[i, "final_label_provenance"] = (
+                "ai_assisted_human_reviewed_A"
+                if allow_single else "single_annotator_A"
+            )
     for i, r in s[s.review_status != "reviewed_phase6_frozen"].iterrows():
         a, b, adj = (str(x).strip().title() for x in (r.annotator_A_claim, r.annotator_B_claim, r.adjudicated_claim))
         for lab in (a, b, adj):
@@ -301,8 +305,12 @@ def finalize():
             s.at[i, "final_claim_label"] = adj; s.at[i, "final_label_provenance"] = "adjudicated"
         elif a and b and a == b:
             s.at[i, "final_claim_label"] = a; s.at[i, "final_label_provenance"] = "double_annotated_agreed"
-        elif a and not r.double_annotate:
-            s.at[i, "final_claim_label"] = a; s.at[i, "final_label_provenance"] = "single_annotator_A"
+        elif a and (not r.double_annotate or allow_single):
+            s.at[i, "final_claim_label"] = a
+            s.at[i, "final_label_provenance"] = (
+                "ai_assisted_human_reviewed_A"
+                if allow_single else "single_annotator_A"
+            )
     if bad:
         sys.exit("Fix these before finalising:\n" + "\n".join(bad[:50]))
     p.loc[p.final_topic_labels != "", "review_status"] = np.where(
@@ -344,8 +352,25 @@ def freeze(force: bool):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["build", "agreement", "finalize", "freeze"])
+
+    ap.add_argument(
+        "command",
+        choices=["build", "agreement", "finalize", "freeze"]
+    )
+
     ap.add_argument("--force", action="store_true")
+
+    ap.add_argument(
+        "--allow-single",
+        action="store_true",
+        help="Allow AI-assisted, human-reviewed Annotator A labels"
+    )
+
     a = ap.parse_args()
-    {"build": lambda: build(a.force), "agreement": agreement, "finalize": finalize,
-     "freeze": lambda: freeze(a.force)}[a.command]()
+
+    {
+        "build": lambda: build(a.force),
+        "agreement": agreement,
+        "finalize": lambda: finalize(a.allow_single),
+        "freeze": lambda: freeze(a.force)
+    }[a.command]()

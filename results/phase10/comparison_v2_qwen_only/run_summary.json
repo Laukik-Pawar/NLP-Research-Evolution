@@ -1,0 +1,25 @@
+{
+  "untrainable_topic_labels_in_tfidf": [
+    "Syntax and parsing"
+  ],
+  "tfidf_training_papers": 50,
+  "training_label_fixes_other_dropped": [
+    "60277ea4b8c14c57"
+  ],
+  "reference": "v2",
+  "coverage": {
+    "Qwen 2.5 3B zero-shot": {
+      "papers_covered": 400,
+      "sentences_covered": 700
+    },
+    "Qwen 2.5 3B few-shot": {
+      "papers_covered": 400,
+      "sentences_covered": 700
+    },
+    "v2_reference_papers": 400,
+    "v2_reference_sentences": 700,
+    "matched_papers": 400,
+    "matched_sentences": 700
+  },
+  "phase9_numbers_reproduced": "not applicable (v2)"
+}

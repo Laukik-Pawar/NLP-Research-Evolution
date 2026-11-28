@@ -1,6 +1,5 @@
 # Phase 10 Annotation Protocol (v2)
-
-**Status on 27 Nov 2026:** sheets are built and ready; **no new human labels have been added yet.** The only reviewed labels are the frozen 64 papers and 128 sentences from Phase 6. Do not describe the v2 set as reviewed, and do not report agreement statistics, until the steps below have been completed.
+**Final annotation status — 27 November 2026:** The expanded reference dataset has been finalized and frozen, containing 400 topic-labelled papers and 700 claim-labelled sentences. The original 64 papers and 128 sentences remain unchanged. The additional 336 papers and 572 sentences were labelled using AI-assisted annotation followed by human review by Annotator A. Independent double annotation was not performed; therefore, no independent inter-annotator agreement is claimed for the expanded dataset.
 
 ## 1. What is in the v2 sheets
 
@@ -99,3 +98,82 @@ python scripts/phase5_gemini.py --topics $P --claims $S --out results/phase10/ll
 * The Phase 3 pilot files `claims_annotator_A.csv` and `claims_annotator_B.csv` (and the topic equivalents) have **identical labels**. Their κ of 1.0 therefore says nothing about independent agreement. It is listed in `annotation_agreement.csv` only to be transparent. Earlier metadata also describes those labels as *user-reviewed AI-generated labels*. Cite them that way.
 * Items labelled only by annotator A count as single-annotator labels and must be reported as such.
 * Never mix model-predicted labels into these sheets.
+
+## 6. Final annotation methodology and protocol deviations
+
+This section supersedes the earlier planned procedure wherever the two differ.
+
+### 6.1 Final annotation procedure
+
+The expanded annotation process consisted of:
+
+1. Generation of annotation sheets using the existing sampling procedure.
+2. AI-assisted initial annotation using the predefined topic taxonomy and claim-strength categories.
+3. Validation and correction of annotation formats and taxonomy violations.
+4. Human review by Annotator A.
+5. Import of reviewed annotations using `phase10_import_reviewed.py`.
+6. Finalization using the `--allow-single` option.
+7. Freezing of the expanded reference before expanded model evaluation.
+
+The original Phase 6 reference labels were preserved without modification. Newly reviewed labels use the provenance identifier `ai_assisted_human_reviewed_A`.
+
+### 6.2 Final dataset composition
+
+| Dataset component | Count |
+|---|---:|
+| Total topic-labelled papers | 400 |
+| Original frozen papers | 64 |
+| Newly reviewed papers | 336 |
+| Total claim-labelled sentences | 700 |
+| Original frozen sentences | 128 |
+| Newly reviewed sentences | 572 |
+| Stratified random sentences | 600 |
+| Targeted rare-class sentences | 100 |
+
+The final claim-label distribution consists of 85 Hedged, 563 Neutral, and 52 Strong sentences.
+
+Targeted rare-class samples are reported separately and are not used to estimate natural corpus prevalence.
+
+### 6.3 Inter-annotator agreement
+
+The originally proposed independent double-annotation procedure was not completed. Annotator B's working sheets remain unfilled.
+
+Consequently:
+
+- No independent Cohen's kappa is reported for the expanded reference.
+- No independent topic-label agreement statistic is reported.
+- The identical Phase 3 annotation files are not treated as evidence of independent agreement.
+- No independent adjudication is claimed.
+
+### 6.4 Expanded model evaluation
+
+The expanded matched evaluation includes TF-IDF with logistic regression, rule-based claim classification, a majority-class reference, Qwen 2.5 3B zero-shot, and Qwen 2.5 3B few-shot.
+
+Both Qwen configurations have complete prediction-record coverage across 400 papers and 700 sentences. Invalid and failed predictions remain included in the evaluation.
+
+Expanded Gemini inference was discontinued following recurring API reliability issues. Its original evaluation results on 64 papers and 128 sentences are retained as a separate historical comparison.
+
+### 6.5 Methodological limitations
+
+The expanded reference is an AI-assisted, human-reviewed benchmark rather than an independently annotated human gold standard.
+
+AI-generated initial labels may introduce annotation bias, anchoring effects, and potential dependence between annotation and evaluation methods. The absence of a second independent reviewer limits the assessment of annotation reliability.
+
+The targeted claim samples were selected using lexical cues, which may favor the rule-based classifier. Results on the random and targeted subsets must therefore be interpreted separately.
+
+Unresolved taxonomy boundaries, including the scope of Language modeling and Evaluation and benchmarks, remain potential sources of annotation inconsistency.
+
+The statistical analysis uses sentence-level bootstrap resampling and does not explicitly account for dependence between sentences originating from the same paper.
+
+### 6.6 Reproducing the final expanded evaluation
+
+Run the following commands from the repository root using the frozen reference and saved model predictions:
+
+```bash
+python scripts/phase10_matched_evaluation.py --reference v2 --qwen-only
+python scripts/phase10_topic_claim_analysis.py --reference v2
+python scripts/phase10_error_analysis_v2.py
+python scripts/phase10_reproducibility.py
+```
+
+These commands reproduce the expanded scoring and analysis without requiring additional LLM inference or paid API access.

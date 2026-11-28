@@ -1,0 +1,15 @@
+{"id": "P6_0001_S1", "prediction": "Strong", "raw": "{\"label\": \"Strong\"}", "error": ""}
+{"id": "P6_0001_S2", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0002_S1", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0002_S2", "prediction": "Strong", "raw": "{\"label\": \"Strong\"}", "error": ""}
+{"id": "P6_0003_S1", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0003_S2", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0004_S1", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0004_S2", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0007_S1", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0007_S2", "prediction": "Strong", "raw": "{\"label\": \"Strong\"}", "error": ""}
+{"id": "P6_0008_S1", "prediction": "Strong", "raw": "{\"label\": \"Strong\"}", "error": ""}
+{"id": "P6_0008_S2", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0009_S1", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0009_S2", "prediction": "Neutral", "raw": "{\"label\": \"Neutral\"}", "error": ""}
+{"id": "P6_0010_S1", "prediction": "Strong", "raw": "{\"label\": \"Strong\"}", "error": ""}

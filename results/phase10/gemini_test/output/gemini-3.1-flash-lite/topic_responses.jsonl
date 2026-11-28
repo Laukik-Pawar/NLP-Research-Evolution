@@ -1,0 +1,2 @@
+{"id": "P6_0001", "prediction": ["Other"], "raw": "{\n  \"topics\": [\n    \"Other\"\n  ]\n}", "error": ""}
+{"id": "P6_0002", "prediction": ["Syntax and parsing", "Information extraction"], "raw": "{\n  \"topics\": [\n    \"Syntax and parsing\",\n    \"Information extraction\"\n  ]\n}", "error": ""}

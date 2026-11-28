@@ -1,0 +1,13 @@
+system,reference,prediction,count
+Qwen 2.5 3B few-shot,Hedged,Neutral,68
+Qwen 2.5 3B few-shot,Neutral,Strong,37
+Qwen 2.5 3B few-shot,Neutral,Hedged,21
+Qwen 2.5 3B few-shot,Strong,Neutral,19
+Qwen 2.5 3B few-shot,Hedged,Strong,2
+Qwen 2.5 3B few-shot,Strong,Hedged,1
+Qwen 2.5 3B zero-shot,Neutral,Strong,94
+Qwen 2.5 3B zero-shot,Hedged,Neutral,62
+Qwen 2.5 3B zero-shot,Strong,Neutral,14
+Qwen 2.5 3B zero-shot,Neutral,Hedged,8
+Qwen 2.5 3B zero-shot,Hedged,Strong,7
+Qwen 2.5 3B zero-shot,Strong,__FAILED__,1

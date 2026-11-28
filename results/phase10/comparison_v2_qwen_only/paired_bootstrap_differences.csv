@@ -1,0 +1,5 @@
+task,metric,system,vs,difference,ci_low,ci_high
+claim,macro_f1,Qwen 2.5 3B zero-shot,Rule-based lexicon,-0.2968289450323174,-0.35428819679678186,-0.23933954867708995
+topic,micro_f1,Qwen 2.5 3B zero-shot,TF-IDF + LR (top-1 fallback),-0.021880319779343627,-0.06725124985804953,0.02798062294592377
+claim,macro_f1,Qwen 2.5 3B few-shot,Rule-based lexicon,-0.2570115340285012,-0.3150781418460649,-0.19853330603059874
+topic,micro_f1,Qwen 2.5 3B few-shot,TF-IDF + LR (top-1 fallback),0.04946236559139788,-0.0005183046705876667,0.10002597602665816

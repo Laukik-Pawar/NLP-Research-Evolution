@@ -1,0 +1,31 @@
+system,subset,label,support,predicted,precision,recall,f1
+Rule-based lexicon,all,Hedged,2,5,0.4,1.0,0.5714285714285714
+Rule-based lexicon,all,Neutral,113,117,0.9145299145299145,0.9469026548672567,0.9304347826086956
+Rule-based lexicon,all,Strong,13,6,0.5,0.23076923076923078,0.3157894736842105
+Majority class (Neutral),all,Hedged,2,0,0.0,0.0,0.0
+Majority class (Neutral),all,Neutral,113,128,0.8828125,1.0,0.9377593360995851
+Majority class (Neutral),all,Strong,13,0,0.0,0.0,0.0
+Qwen 2.5 3B zero-shot,all,Hedged,2,5,0.4,1.0,0.5714285714285714
+Qwen 2.5 3B zero-shot,all,Neutral,113,102,0.9509803921568627,0.8584070796460177,0.9023255813953488
+Qwen 2.5 3B zero-shot,all,Strong,13,21,0.38095238095238093,0.6153846153846154,0.47058823529411764
+Qwen 2.5 3B few-shot,all,Hedged,2,5,0.2,0.5,0.2857142857142857
+Qwen 2.5 3B few-shot,all,Neutral,113,110,0.9454545454545454,0.9203539823008849,0.9327354260089686
+Qwen 2.5 3B few-shot,all,Strong,13,13,0.6153846153846154,0.6153846153846154,0.6153846153846154
+Gemini 3.1 Flash Lite zero-shot,all,Hedged,2,10,0.1,0.5,0.16666666666666666
+Gemini 3.1 Flash Lite zero-shot,all,Neutral,113,72,0.9861111111111112,0.6283185840707964,0.7675675675675676
+Gemini 3.1 Flash Lite zero-shot,all,Strong,13,36,0.2222222222222222,0.6153846153846154,0.32653061224489793
+Rule-based lexicon,random_sample,Hedged,2,5,0.4,1.0,0.5714285714285714
+Rule-based lexicon,random_sample,Neutral,113,117,0.9145299145299145,0.9469026548672567,0.9304347826086956
+Rule-based lexicon,random_sample,Strong,13,6,0.5,0.23076923076923078,0.3157894736842105
+Majority class (Neutral),random_sample,Hedged,2,0,0.0,0.0,0.0
+Majority class (Neutral),random_sample,Neutral,113,128,0.8828125,1.0,0.9377593360995851
+Majority class (Neutral),random_sample,Strong,13,0,0.0,0.0,0.0
+Qwen 2.5 3B zero-shot,random_sample,Hedged,2,5,0.4,1.0,0.5714285714285714
+Qwen 2.5 3B zero-shot,random_sample,Neutral,113,102,0.9509803921568627,0.8584070796460177,0.9023255813953488
+Qwen 2.5 3B zero-shot,random_sample,Strong,13,21,0.38095238095238093,0.6153846153846154,0.47058823529411764
+Qwen 2.5 3B few-shot,random_sample,Hedged,2,5,0.2,0.5,0.2857142857142857
+Qwen 2.5 3B few-shot,random_sample,Neutral,113,110,0.9454545454545454,0.9203539823008849,0.9327354260089686
+Qwen 2.5 3B few-shot,random_sample,Strong,13,13,0.6153846153846154,0.6153846153846154,0.6153846153846154
+Gemini 3.1 Flash Lite zero-shot,random_sample,Hedged,2,10,0.1,0.5,0.16666666666666666
+Gemini 3.1 Flash Lite zero-shot,random_sample,Neutral,113,72,0.9861111111111112,0.6283185840707964,0.7675675675675676
+Gemini 3.1 Flash Lite zero-shot,random_sample,Strong,13,36,0.2222222222222222,0.6153846153846154,0.32653061224489793

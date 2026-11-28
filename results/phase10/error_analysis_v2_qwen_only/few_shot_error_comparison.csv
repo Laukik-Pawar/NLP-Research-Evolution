@@ -1,0 +1,3 @@
+task,both_correct,corrected_by_few_shot,regressed_with_few_shot,both_wrong
+topic,46,34,26,294
+claim,492,60,22,126

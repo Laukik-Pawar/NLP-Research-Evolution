@@ -1,0 +1,34 @@
+{
+  "frozen_utc": "2026-11-27T23:59:22+00:00",
+  "papers": 400,
+  "sentences": 700,
+  "sentences_by_selection": {
+    "random_stratified_phase6": 600,
+    "targeted_keyword_hedge": 60,
+    "targeted_keyword_strong": 40
+  },
+  "claim_distribution_random_sample": {
+    "Neutral": 542,
+    "Hedged": 33,
+    "Strong": 25
+  },
+  "claim_distribution_targeted": {
+    "Hedged": 52,
+    "Strong": 27,
+    "Neutral": 21
+  },
+  "label_provenance": {
+    "ai_assisted_human_reviewed_A": 572,
+    "phase6_frozen_reference": 128
+  },
+  "files": {
+    "papers": {
+      "path": "results/phase10/annotations/reference_v2_papers.csv",
+      "sha256": "57b7f2c4c15b5d3c12b01f6c5fa2f6885ab96378e66ba0e30cdee7717ae202e4"
+    },
+    "sentences": {
+      "path": "results/phase10/annotations/reference_v2_sentences.csv",
+      "sha256": "b8469546b36362a0ffe89830b00ba308a51c60f8bec2bdef6bacdd57e67c4a3d"
+    }
+  }
+}

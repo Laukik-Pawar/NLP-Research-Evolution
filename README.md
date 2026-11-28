@@ -20,7 +20,7 @@ The research combines:
 - Venue-standardized statistical analysis
 - Error analysis and reproducibility verification
 
-**Project status:** Phases 1–10 computational experiments have been implemented and reproduced. Expanded human annotation and final report validation remain in progress.
+**Project status:** Phases 1–10 computational experiments have been implemented. Historical Phase 9 and Phase 10 saved-results analyses have been reproduced successfully. The expanded AI-assisted, human-reviewed reference dataset, Qwen inference, matched evaluation, error analysis, and reproducibility documentation are complete. Expanded Gemini inference was discontinued due to API reliability issues. Final report validation and expanded fresh-clone verification remain pending.
 
 ## 2. Research Questions
 
@@ -669,29 +669,147 @@ See:
 - [Environment records](results/environment/)
 - [Reproducibility checklist](results/phase10/reproducibility_checklist.md)
 
-## 18. Expanded Annotation Study
+## 18. Expanded Annotation and Model Evaluation
 
-Phase 10 includes tooling for expanding the human-reviewed reference dataset.
+Phase 10 extends the original frozen reference to a larger AI-assisted, human-reviewed evaluation benchmark.
 
-The annotation workflow contains:
+### 18.1 Expanded dataset
 
-- 236 additional pending randomly sampled papers
-- 472 additional pending randomly sampled sentences
-- Targeted rare-class candidates for Hedged and Strong claims
-- Blind annotation sheets for two annotators
-- Agreement calculation
-- Annotation reconciliation and finalization
-- Versioned reference freezing
+| Dataset component | Count |
+|---|---:|
+| Topic-labelled papers | 400 |
+| Claim-labelled sentences | 700 |
+| Newly reviewed papers | 336 |
+| Newly reviewed sentences | 572 |
+| Stratified random sentences | 600 |
+| Targeted rare-class sentences | 100 |
+| Hedged sentences | 85 |
+| Neutral sentences | 563 |
+| Strong sentences | 52 |
 
-The expanded human annotations have not yet been completed.
+The original frozen reference of 64 papers and 128 sentences remains unchanged.
 
-Targeted rare-class candidates must not be treated as confirmed human labels or included in representative prevalence estimates.
+New annotations were generated with AI assistance, reviewed by one human annotator, validated against the predefined taxonomy, and frozen before expanded model evaluation.
 
-The original frozen 64-paper and 128-sentence reference remains unchanged.
+Independent double annotation was not completed. Consequently, the expanded reference is not presented as an independently annotated human gold standard.
 
-See the [annotation protocol](results/phase10/annotations/annotation_protocol.md) for instructions.
+### 18.2 Expanded topic classification results
 
-New LLM predictions are required to evaluate additional reference examples that were not included in the original saved prediction files.
+All systems are evaluated on the same 400 papers.
+
+| Model | Micro-F1 | Macro-F1 | Invalid or Empty Predictions |
+|---|---:|---:|---:|
+| TF-IDF + LR (strict threshold) | 0.1289 | 0.0722 | 356 |
+| TF-IDF + LR (top-1 fallback) | 0.3505 | 0.2262 | 0 |
+| Qwen 2.5 3B zero-shot | 0.3287 | 0.2983 | 68 |
+| Qwen 2.5 3B few-shot | **0.4000** | **0.4087** | 101 |
+
+Few-shot prompting improves topic micro-F1 by approximately 21.7% and macro-F1 by approximately 37.0% relative to zero-shot prompting.
+
+However, its micro-F1 improvement over the TF-IDF top-1 baseline is not statistically significant under the implemented paired-bootstrap analysis.
+
+### 18.3 Expanded claim classification results
+
+All systems are evaluated on the same 700 sentences.
+
+| Model | Accuracy | Macro-F1 | Hedged F1 | Neutral F1 | Strong F1 |
+|---|---:|---:|---:|---:|---:|
+| Rule-based lexicon | **0.9014** | **0.8039** | **0.8235** | **0.9391** | **0.6491** |
+| Majority-class baseline | 0.8043 | 0.2972 | 0.0000 | 0.8915 | 0.0000 |
+| Qwen zero-shot | 0.7343 | 0.5071 | 0.2936 | 0.8382 | 0.3895 |
+| Qwen few-shot | 0.7886 | 0.5469 | 0.2459 | 0.8745 | 0.5203 |
+
+The specialized rule-based classifier outperforms both Qwen configurations in claim macro-F1.
+
+The results are conditional on the reference annotation methodology and should not be interpreted as evidence that rule-based classifiers universally outperform LLMs.
+
+### 18.4 Random and targeted claim evaluation
+
+| Model | Random Sample Macro-F1 (600) | Targeted Sample Macro-F1 (100) |
+|---|---:|---:|
+| Rule-based lexicon | **0.6678** | **0.5782** |
+| Majority-class baseline | 0.3164 | 0.1157 |
+| Qwen zero-shot | 0.4759 | 0.3682 |
+| Qwen few-shot | 0.5050 | 0.3659 |
+
+Targeted rare-class examples were selected using lexical cues and are not representative of natural corpus prevalence. This selection procedure may also favor the rule-based classifier.
+
+### 18.5 Paired statistical comparisons
+
+| Comparison | Metric | Difference | 95% Confidence Interval |
+|---|---|---:|---|
+| Qwen zero-shot vs. TF-IDF | Topic Micro-F1 | -0.0219 | [-0.0673, 0.0280] |
+| Qwen few-shot vs. TF-IDF | Topic Micro-F1 | +0.0495 | [-0.0005, 0.1000] |
+| Qwen zero-shot vs. rule-based | Claim Macro-F1 | -0.2968 | [-0.3543, -0.2393] |
+| Qwen few-shot vs. rule-based | Claim Macro-F1 | -0.2570 | [-0.3151, -0.1985] |
+
+Neither Qwen configuration demonstrates a statistically distinguishable topic micro-F1 improvement over the TF-IDF baseline.
+
+Both Qwen configurations achieve significantly lower claim macro-F1 than the rule-based classifier under the implemented bootstrap methodology.
+
+### 18.6 Expanded error analysis
+
+| Error category | Qwen Zero-Shot | Qwen Few-Shot |
+|---|---:|---:|
+| Exact topic-label matches | 72 | 80 |
+| Partially correct topic predictions | 87 | 101 |
+| Incorrect nonempty topic predictions | 173 | 118 |
+| Invalid or failed topic predictions | 68 | 101 |
+| Correct claim predictions | 514 | 552 |
+| Incorrect valid claim predictions | 185 | 148 |
+| Failed claim predictions | 1 | 0 |
+
+Few-shot prompting corrected 34 topic predictions and 60 claim predictions that were incorrect under zero-shot prompting. It also introduced 26 topic regressions and 22 claim regressions.
+
+Neutral-to-Strong misclassifications decreased from 94 to 37, a reduction of approximately 60.6%.
+
+Hedged claim recognition remains challenging, and few-shot prompting increases the number of invalid topic outputs.
+
+### 18.7 Expanded topic–claim relationships
+
+Among the 600 stratified random sentences:
+
+- Neutral: 542 (90.3%)
+- Hedged: 33 (5.5%)
+- Strong: 25 (4.2%)
+
+No tested topic-related claim-strength association survives Benjamini–Hochberg multiple-testing correction.
+
+These findings do not establish the absence of topic-related differences; they indicate insufficient evidence under the current sample and methodology.
+
+### 18.8 Gemini evaluation scope
+
+Gemini 3.1 Flash Lite remains part of the original frozen 64-paper and 128-sentence comparison.
+
+Expanded Gemini inference was discontinued following recurring API reliability issues. Its incomplete expanded predictions are excluded from the final expanded matched comparison.
+
+The historical and expanded evaluation results are reported separately.
+
+### 18.9 Reproduce expanded results
+
+Run from the repository root:
+
+```bash
+python scripts/phase10_matched_evaluation.py --reference v2 --qwen-only
+python scripts/phase10_topic_claim_analysis.py --reference v2
+python scripts/phase10_error_analysis_v2.py
+python scripts/phase10_reproducibility.py
+```
+
+These commands reuse frozen annotations and saved model predictions without requiring additional LLM inference, API credentials, or paid services.
+
+### 18.10 Expanded research artifacts
+
+- [Annotation protocol](results/phase10/annotations/annotation_protocol.md)
+- [Expanded reference manifest](results/phase10/annotations/reference_v2_manifest.json)
+- [Expanded model comparison](results/phase10/comparison_v2_qwen_only/)
+- [Expanded error analysis](results/phase10/error_analysis_v2_qwen_only/)
+- [Expanded topic–claim analysis](results/phase10/topic_claim_v2/)
+- [Reproducibility checklist](results/phase10/reproducibility_checklist.md)
+
+![Expanded Model Comparison](results/phase10/comparison_v2_qwen_only/model_comparison.png)
+
+![Expanded Claim Confusion Matrices](results/phase10/comparison_v2_qwen_only/claim_confusion_matrices.png)
 
 ## 19. Research Outputs
 
@@ -724,28 +842,37 @@ New LLM predictions are required to evaluate additional reference examples that 
 | Regenerated plot differences | Check operating system, fonts, and visualization library versions |
 
 ## 21. Research Limitations
+## 21. Research Limitations
 
 - Earlier ACL Anthology publication coverage is uneven.
 - Lexical indicators are imperfect proxies for contextual research topics and scientific claim strength.
-- The reviewed evaluation dataset is small and highly imbalanced.
-- Independent inter-annotator agreement has not yet been established.
+- The reference datasets remain limited in size and contain substantial class imbalance.
+- AI-assisted annotations may introduce annotation bias and anchoring effects.
+- Independent inter-annotator agreement has not been established.
+- Potential dependence between AI-assisted annotation and model evaluation cannot be ruled out.
+- Lexical selection of targeted rare-class examples may favor the rule-based classifier.
+- Sentence-level bootstrap resampling does not explicitly account for within-paper dependence.
 - Venue standardization reduces but does not eliminate publication-composition confounding.
 - Abstract length affects paper-level lexical prevalence.
 - LLM schema failures and API errors influence measured performance.
+- Expanded Gemini evaluation remains incomplete.
 - Corpus-scale automated topic–claim findings remain exploratory.
 - Temporal associations do not establish causation.
-- Fresh-clone reproduction testing remains pending.
+- Exact historical corpus regeneration and expanded fresh-clone reproduction remain unverified.
 
 ## 22. Future Work
 
-- Complete the expanded human annotation study.
-- Measure inter-annotator agreement using independently assigned labels.
-- Evaluate models on the expanded frozen reference dataset.
+- Conduct independent double annotation and measure inter-annotator agreement.
+- Establish a larger independently annotated human reference dataset.
+- Complete expanded Gemini evaluation when API reliability permits.
+- Evaluate additional LLM architectures and model sizes.
 - Improve contextual scientific claim classification.
 - Improve structured-output validation and raw-response logging.
+- Investigate paper-clustered bootstrap confidence intervals.
 - Investigate alternative temporal boundaries.
 - Explore additional publication venues and scientific domains.
-- Complete final report validation and fresh-clone testing.
+- Evaluate annotation consistency across research topic categories.
+- Complete final report validation and expanded fresh-clone testing.
 
 ## 23. Research Team
 

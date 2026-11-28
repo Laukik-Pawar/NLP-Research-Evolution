@@ -1,0 +1,114 @@
+{
+  "model": "qwen2.5:3b",
+  "mode": "zero-shot",
+  "temperature": 0,
+  "topic": {
+    "evaluated": 280,
+    "failed": 56,
+    "micro_f1": 0.34375,
+    "macro_f1": 0.32497341728714274,
+    "per_topic": {
+      "Machine translation": {
+        "support": 32,
+        "f1": 0.6
+      },
+      "Summarization": {
+        "support": 10,
+        "f1": 0.42857142857142855
+      },
+      "Question answering": {
+        "support": 13,
+        "f1": 0.09523809523809523
+      },
+      "Reasoning": {
+        "support": 14,
+        "f1": 0.2962962962962963
+      },
+      "Dialogue systems": {
+        "support": 11,
+        "f1": 0.2222222222222222
+      },
+      "Information extraction": {
+        "support": 33,
+        "f1": 0.23809523809523808
+      },
+      "Sentiment and opinion": {
+        "support": 14,
+        "f1": 0.45454545454545453
+      },
+      "Syntax and parsing": {
+        "support": 10,
+        "f1": 0.47058823529411764
+      },
+      "Language modeling": {
+        "support": 53,
+        "f1": 0.13333333333333333
+      },
+      "Multilingual / low-resource": {
+        "support": 37,
+        "f1": 0.41025641025641024
+      },
+      "Fairness, bias and ethics": {
+        "support": 7,
+        "f1": 0.36363636363636365
+      },
+      "Evaluation and benchmarks": {
+        "support": 27,
+        "f1": 0.08
+      },
+      "Multimodal NLP": {
+        "support": 17,
+        "f1": 0.4
+      },
+      "Speech and spoken language": {
+        "support": 28,
+        "f1": 0.6818181818181818
+      },
+      "Other": {
+        "support": 61,
+        "f1": 0.0
+      }
+    }
+  },
+  "claim": {
+    "evaluated": 571,
+    "failed": 1,
+    "accuracy": 0.712784588441331,
+    "macro_f1": 0.49043407412172085,
+    "per_class": {
+      "Hedged": {
+        "precision": 0.7368421052631579,
+        "recall": 0.1686746987951807,
+        "f1-score": 0.27450980392156865,
+        "support": 83.0
+      },
+      "Neutral": {
+        "precision": 0.8367816091954023,
+        "recall": 0.8088888888888889,
+        "f1-score": 0.8225988700564971,
+        "support": 450.0
+      },
+      "Strong": {
+        "precision": 0.24786324786324787,
+        "recall": 0.7631578947368421,
+        "f1-score": 0.3741935483870968,
+        "support": 38.0
+      },
+      "accuracy": 0.712784588441331,
+      "macro avg": {
+        "precision": 0.6071623207739361,
+        "recall": 0.580240494140304,
+        "f1-score": 0.49043407412172085,
+        "support": 571.0
+      },
+      "weighted avg": {
+        "precision": 0.7830620355404142,
+        "recall": 0.712784588441331,
+        "f1-score": 0.7130878460413724,
+        "support": 571.0
+      }
+    }
+  },
+  "annotation_provenance": "Human-reviewed AI-generated labels; not independent human ground truth.",
+  "note": "Failed JSON responses excluded from F1; failure counts reported. Predictions cached for restart."
+}

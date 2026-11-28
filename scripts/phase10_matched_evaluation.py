@@ -50,9 +50,22 @@ import phase10_plotstyle as S  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--reference", choices=["frozen", "v2"], default="frozen")
+ap.add_argument(
+    "--qwen-only",
+    action="store_true",
+    help="Exclude Gemini from the expanded evaluation"
+)
+
 ARGS = ap.parse_args()
+
+if ARGS.qwen_only and ARGS.reference != "v2":
+    ap.error("--qwen-only requires --reference v2")
 V2 = ARGS.reference == "v2"
-OUT = C.P10 / ("comparison_v2" if V2 else "comparison")
+OUT = C.P10 / (
+    "comparison_v2_qwen_only"
+    if ARGS.qwen_only
+    else ("comparison_v2" if V2 else "comparison")
+)
 OUT.mkdir(parents=True, exist_ok=True)
 N_BOOT = 2000
 rng = np.random.default_rng(C.SEED)
@@ -60,6 +73,15 @@ rng = np.random.default_rng(C.SEED)
 # ---------------------------------------------------------------- reference
 frozen = C.verify_frozen_reference()
 LLM = C.load_llm_predictions(ARGS.reference)
+
+if ARGS.qwen_only:
+    LLM = {
+        name: predictions
+        for name, predictions in LLM.items()
+        if name.startswith("Qwen")
+    }
+
+    assert len(LLM) == 2, "Expected both Qwen configurations"
 coverage = {}
 if V2:
     v2_manifest = C.verify_v2_manifest()
@@ -267,7 +289,7 @@ pd.DataFrame(claim_rows).to_csv(OUT / "claim_per_class_metrics.csv", index=False
 # Paired bootstrap: each LLM minus the rule baseline (claims) / TF-IDF top-1 (topics)
 paired = []
 g = np.array(gold_c)
-for name in C.LLM_FILES:
+for name in LLM:
     a = np.array(claim_systems[name]); b = np.array(claim_systems["Rule-based lexicon"])
     diffs = []
     for _ in range(N_BOOT):
