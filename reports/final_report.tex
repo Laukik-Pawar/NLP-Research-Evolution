@@ -1,0 +1,261 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.2ex plus .2ex}{.6ex}
+\titlespacing*{\subsection}{0pt}{1ex plus .2ex}{.4ex}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,xcolor,hyperref,microtype,caption,placeins}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\graphicspath{{figures/}}
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.9}
+\setcounter{topnumber}{5}
+\setcounter{totalnumber}{8}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\titleformat{\section}{\normalfont\normalsize\bfseries}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{.6em}{}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\linespread{1}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\pp}{\,\mathrm{pp}}
+\newcommand{\Fone}{\mathrm{F}_1}
+\begin{document}
+\begin{center}
+{\normalsize\bfseries How the Language of NLP Research Changes Over Time\par}
+\vspace{4pt}
+CS 584 Natural Language Processing --- Final Project Report\\[3pt]
+Laukik Pawar, Shree Shingre, Mandar Bavdane, Atharva Raut\\
+Stevens Institute of Technology\\ December 2026
+\end{center}
+\begin{abstract}\normalsize
+We study changes in research topics and scientific claim language in 64,583 ACL Anthology papers from 2016--2025. Comparing 2016--2022 with 2023--2025, paper-level lexical indicators increase for language modeling (+40.26 percentage points), evaluation (+11.98) and reasoning (+10.50), while machine translation declines ($-4.21$). These directions persist under venue controls. Strong-claim cue growth attenuates from 10.32 points to 5.50 under fixed venue weights and 1.72 within ACL and EMNLP main volumes. On a historical matched reference of 64 papers and 128 sentences, Gemini achieves topic micro-F1 of 0.624. On an expanded AI-assisted, human-reviewed reference of 400 papers and 700 sentences, Qwen few-shot achieves topic micro-F1 of 0.400 versus 0.351 for TF--IDF with fallback; the paired confidence interval includes zero. A rule-based classifier achieves claim macro-F1 of 0.804, exceeding both Qwen configurations. No reviewed topic--claim association survives multiple-testing correction. The results distinguish lexical trends from contextual classification and highlight the importance of annotation, sampling, output validity and publication composition.
+\end{abstract}
+\section{Introduction}
+Research abstracts provide a compact record of what scientists study and how they communicate findings. NLP is particularly suitable for longitudinal investigation because its technical vocabulary evolves alongside its methods. However, growth in a keyword is not necessarily growth in the corresponding research topic, and increased use of a booster expression does not establish that authors make stronger scientific claims. Publication composition and abstract length can change the frequency of such indicators even if underlying rhetorical practices remain similar.
+
+We ask four research questions (RQs): \textbf{RQ1:} Which topic indicators increase or decrease over time? \textbf{RQ2:} How do hedging and strong-claim cues change, and how sensitive are these changes to venue and length? \textbf{RQ3:} How do traditional and LLM classifiers compare on matched topic and claim references? \textbf{RQ4:} Is claim strength associated with research topic? The 2023 boundary is descriptive, motivated by the emergence of widely adopted conversational LLMs in late 2022; it is not a causal intervention.
+
+\paragraph{Contributions.} This study makes four empirical and methodological contributions. (1) We construct a cleaned longitudinal corpus and quantify changes in interpretable topic and claim indicators across 64,583 papers. (2) We define a multi-label topic task and a three-class claim task, and expand the reviewed evaluation reference to 400 papers and 700 sentences. (3) We compare sparse supervised, lexical-rule and instruction-based methods on matched items, retaining invalid outputs and examining class imbalance and prompting sensitivity. (4) We assess the robustness of temporal conclusions to publication composition and abstract length, and test topic--claim associations with multiple-testing correction. Together these contributions separate measurement of language use from evaluation of contextual classifiers. The principal challenges are incomplete historical metadata, sparse minority classes, limited supervised labels, ambiguous taxonomy boundaries and unreliable structured model outputs. The project progressed from extraction and lexical exploration to pilot annotation, traditional baselines, LLM inference, temporal analysis, independent metric recalculation and expanded evaluation. Recurring API failures prevented completion of expanded Gemini inference, so the historical and expanded comparisons are kept separate.
+\section{Background and related work}
+\paragraph{Scientific discourse.} Hyland's work on hedging in research articles \cite{hyland} motivates the distinction between linguistic expressions of uncertainty and confident assertion. In this project, hedging and boosting expressions serve as observable cues rather than direct measurements of author intention. A contextual classification task complements lexical measurement because the same expression can qualify a result, describe a method or occur in a different rhetorical context. This distinction is central to interpreting our temporal results. The CoNLL 2010 shared task on uncertainty cues and their scope \cite{farkas} further illustrates the distinction between detecting a cue and identifying its linguistic scope. Our three-class task additionally distinguishes neutral and strong sentences; we do not evaluate scope extraction.
+\paragraph{Research corpora and lexical analysis.} The ACL Anthology \cite{acl} provides a domain-specific collection of computational linguistics publications. Hall, Jurafsky and Manning \cite{hall} analyzed the historical evolution of computational linguistics with unsupervised topic models. Our approach instead uses explicit lexical indicators and a fixed multi-label taxonomy, allowing interpretable period comparisons without assuming that latent topics are equivalent across time. The Anthology's breadth enables comparison over time, but the distribution of venues and coverage is not constant. A longitudinal analysis must therefore distinguish changes in aggregate publication composition from changes within more comparable groups. Transparent lexical indicators are useful for large-scale analysis because matches can be inspected, but they do not capture synonymy or contextual distinctions reliably.
+\paragraph{Traditional and language-model classification.} Sparse lexical features with supervised linear classifiers provide an interpretable, inexpensive reference point. Scikit-learn \cite{sklearn} supplies the implementation framework for our TF--IDF and logistic regression pipeline. Qwen2.5 \cite{qwen} and Gemini \cite{gemini} permit instruction-based classification without task-specific training of their underlying weights. Zero-shot and few-shot prompting test whether examples help the model follow a fixed taxonomy. These approaches differ in training requirements, output constraints and failure modes; matched evaluation is necessary to compare them fairly.
+\paragraph{Research gap and positioning.} Our study combines lexical longitudinal measurement, contextual classification and sensitivity analysis rather than proposing a new neural architecture. The central question is whether apparently strong trends and model advantages remain convincing after accounting for measurement choices, evaluation imbalance, invalid outputs and publication composition. Multiple-testing correction \cite{bh} is used to avoid interpreting isolated nominal associations as robust discoveries.
+\section{Problem formulation}
+Let $d_i=(t_i,a_i,y_i,v_i)$ denote a paper with title, abstract, publication year and venue family. Let $s_{ij}$ be sentence $j$ of abstract $a_i$. The study defines two supervised evaluation tasks and a separate descriptive measurement task.
+\paragraph{Multi-label topic classification.} Let $\mathcal{T}$ be a taxonomy of 15 labels. The reference topic set $Y_i\subseteq\mathcal{T}$ is represented by a binary vector $\mathbf{z}_i\in\{0,1\}^{15}$. A classifier predicts $\widehat{Y}_i=f_{\mathrm{topic}}(t_i,a_i)$. Multiple substantive labels can apply to a paper; Other cannot co-occur with any substantive label. The goal is to recover relevant labels, not to force a single topic per paper. The exact taxonomy comprises language modeling, machine translation, information extraction, question answering, summarization, dialogue systems, sentiment and opinion, syntax and parsing, speech and spoken language, multilingual/low-resource, multimodal NLP, reasoning, evaluation and benchmarks, fairness/bias/ethics, and Other.
+\paragraph{Scientific claim classification.} Each sentence has a reference label $c_{ij}\in\{H,N,S\}$ corresponding to Hedged, Neutral and Strong. The classifier predicts $\widehat{c}_{ij}=f_{\mathrm{claim}}(s_{ij})$. Hedged statements qualify a claim, Neutral statements describe facts or procedures, and Strong statements express confident assertions. Class imbalance makes overall accuracy alone insufficient. The task concerns linguistic claim strength, not whether a claim is scientifically true.
+\paragraph{Temporal measurement.} For a lexical indicator $k$, define $I_k(d_i)=1$ if the relevant title/abstract text matches the indicator and 0 otherwise. For a set of papers $D$, prevalence is $p_k(D)=|D|^{-1}\sum_{d_i\in D}I_k(d_i)$. The period difference in percentage points is
+\begin{equation}
+\Delta_k=100\big[p_k(D_{2023:2025})-p_k(D_{2016:2022})\big].
+\end{equation}
+Sentence-level cue prevalence instead uses sentences as its denominator. These measures are distinct from contextual classifier outputs. For RQ4, sentences inherit all topics of their parent paper, so topic groups overlap and cannot be interpreted as mutually exclusive partitions.
+\section{Data, preprocessing and annotation}
+\subsection{Corpus construction}
+ACL Anthology XML metadata (\url{https://github.com/acl-org/acl-anthology}) \cite{acl} yielded 93,261 records. Table~\ref{tab:corpus} documents the cleaning process. The primary corpus excludes years before 2016 because coverage in those years is uneven. The two comparison periods contain similar numbers of papers despite their unequal durations; period prevalence is a proportion of papers, not an annual publication count.
+\begin{table}[htbp]\centering
+\caption{Corpus construction and analysis subsets.}\label{tab:corpus}
+\begin{tabular}{lr}\toprule Stage & Records/papers\\\midrule
+XML-derived records & 93,261\\
+Duplicates removed & 197\\
+Missing or short abstracts removed & 23,890\\
+Non-English records removed & 1,886\\
+Cleaned corpus (2010--2025) & 67,288\\
+Primary corpus (2016--2025) & 64,583\\
+Earlier period (2016--2022) & 32,223\\
+Later period (2023--2025) & 32,360\\
+Harmonized shared venue families & 53,413\\
+ACL+EMNLP main volumes (2017--2025) & 15,960\\\bottomrule
+\end{tabular}\end{table}
+The implementation extracts bibliographic information, removes duplicates, filters missing/short abstracts and non-English records, and segments abstracts into sentences. The corpus-scale topic--claim analysis covers 410,759 sentences. Deduplication uses normalized titles; records with missing titles or abstracts shorter than 20 characters are removed. Language detection uses \texttt{langdetect} with seed 42. The exact XML revision used for the original extraction is not independently established.
+\subsection{Reference construction and split}
+The pilot contains 50 papers and 100 sentences. The historical frozen reference comprises 64 papers and 128 sentences, including 2 Hedged, 113 Neutral and 13 Strong sentences. Its labels were initially AI-generated and human-reviewed. The expanded reference includes 400 papers and 700 sentences: a stratified sample of 300 papers with 600 sentences (seed 42) and an additional 100 papers contributing one targeted sentence each, selected using hedge (60) or booster (40) cues. The expanded set adds 336 reviewed papers and 572 reviewed sentences while preserving the original labels. Draft annotations were checked for taxonomy and format violations and reviewed by Annotator A. Annotator B did not complete independent review; no agreement or adjudication is claimed.
+\begin{table}[htbp]\centering
+\caption{Expanded claim reference composition.}\label{tab:labels}
+\begin{tabular}{lrrrr}\toprule Sample & Hedged & Neutral & Strong & Total\\\midrule
+Stratified random & 33 & 542 & 25 & 600\\
+Targeted & 52 & 21 & 27 & 100\\
+Combined & 85 & 563 & 52 & 700\\\bottomrule\end{tabular}\end{table}
+The reference was frozen using SHA-256 before expanded evaluation. Training and evaluation paper IDs and titles are disjoint; the three few-shot development examples come from the pilot and are disjoint from evaluation. The targeted subset is not used to estimate natural prevalence. Because annotations were AI-assisted and reviewed by a single annotator, the reference is not an independently annotated human gold standard.
+\section{Methods and implementation}
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{6pt}
+\fbox{\parbox{.86\linewidth}{\centering ACL Anthology XML $\rightarrow$ cleaning and coverage audit\\93,261 records $\rightarrow$ 67,288 cleaned papers}}\\[4pt]
+$\downarrow$\\[4pt]
+\begin{tabular}{@{}p{.46\linewidth}p{.46\linewidth}@{}}
+\fbox{\parbox{.40\textwidth}{\centering\textbf{Temporal analysis}\\64,583 papers (2016--2025)\\Regex indicators\\Annual and period prevalence\\Venue and length sensitivity}} &
+\fbox{\parbox{.40\textwidth}{\centering\textbf{Model evaluation}\\Pilot and reviewed references\\TF--IDF/LR, rules, LLMs\\Matched F1 and error analysis\\Paired uncertainty estimates}}\\
+\end{tabular}
+\caption{Two complementary analytical branches. Primary temporal trends are computed from lexical indicators, not contextual model predictions. The reviewed references support separate classification and association experiments.}
+\label{fig:workflow}
+\end{figure}
+Figure~\ref{fig:workflow} summarizes the design. The corpus-scale branch addresses RQ1 and RQ2 without requiring contextual labels for every paper. The evaluation branch addresses RQ3 and provides reviewed labels for RQ4. We do not use classifier performance as validation of the primary lexical trends. This separation is important because the two branches measure different quantities.
+\subsection{Traditional baselines}
+The topic baseline uses word unigram and bigram TF--IDF features and balanced one-vs-rest logistic regression fitted to 50 pilot papers. For a feature vector $\mathbf{x}_i$, label $k$ is assigned a probability $q_{ik}=\sigma(\mathbf{w}_k^\top\mathbf{x}_i+b_k)$, where $\sigma$ is the logistic function. A strict decision rule predicts labels with $q_{ik}\geq 0.5$. The fallback variant selects the highest-scoring label if no label reaches the threshold. These variants reveal sensitivity to the decision rule; the fallback is not evidence of a tuned optimal threshold. Syntax and parsing has no positive training examples, limiting supervised coverage. The sparse baseline provides a computationally inexpensive comparison to prompting.
+
+The claim baseline uses 10 hedge and 8 booster expressions from the Phase 4 lexicon, with ties assigned Neutral. It is specialized to the linguistic distinction under study. An always-Neutral classifier provides an imbalance-sensitive reference. TF--IDF uses sublinear term frequency and minimum document frequency 2. Logistic regression uses balanced class weights, a maximum of 2,000 iterations and seed 42; other parameters use library defaults. The vocabulary reconstructed from the 50 pilot training papers using the recorded tokenizer and minimum document frequency contains 1,230 unigram and bigram features. Table~\ref{tab:settings} summarizes the recorded settings; no unreported tuning or neural training parameters are assumed.
+\begin{table}[htbp]\centering
+\caption{Recorded implementation settings.}\label{tab:settings}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule Component & Configuration\\\midrule
+TF--IDF & Word unigrams and bigrams; minimum document frequency 2; sublinear TF\\
+Logistic regression & One-vs-rest; balanced weights; maximum 2,000 iterations; seed 42\\
+Topic decision & Threshold 0.5; alternative top-1 fallback\\
+Claim rules & 10 hedge and 8 booster expressions; ties Neutral\\
+Qwen2.5 3B & Ollama; temperature 0; context 4,096; generation limit 220; zero or three examples\\
+Gemini & 3.1 Flash Lite; historical zero-shot only\\
+Uncertainty & 2,000 paired bootstrap resamples\\\bottomrule
+\end{tabularx}\end{table}
+\subsection{LLM classification and output handling}
+Qwen2.5 3B is evaluated locally using Ollama in zero-shot and few-shot settings, with temperature zero and three disjoint pilot development examples in the latter condition. Zero-shot relies on task instructions and taxonomy definitions; few-shot adds examples to communicate expected labels. Historical Gemini 3.1 Flash Lite zero-shot predictions are retained. Expanded Gemini inference was discontinued after recurring API failures; its incomplete expanded outputs are not included in the matched expanded comparison. Historical predictions are reused for overlapping items; the two reference sets are not independent.
+
+The evaluation treats invalid topic outputs as empty prediction sets and failed claim outputs as incorrect. No failed predictions are silently dropped from included model conditions. This policy reflects operational reliability, not merely the performance of successfully parsed responses. Qwen uses a 4,096-token context setting and a 220-token generation limit. Unknown or duplicate topic labels and combinations of Other with substantive labels are invalid. The prompt templates are available in \path{scripts/phase5_llm.py} and \path{scripts/phase5_gemini.py}.
+\subsection{Temporal and association methods}
+Regular expressions identify topic indicators in titles/abstracts and claim cues in abstracts. Annual prevalence uses Wilson intervals. The period comparison is repeated for the full corpus, harmonized shared venue families, fixed pooled venue weights and ACL+EMNLP main volumes. The original shared-venue subset contained 45,109 papers; harmonization expands this to 53,413. If $w_v$ denotes a pooled venue-family weight normalized across shared families, direct standardization estimates $p^{\mathrm{std}}_{k,r}=\sum_v w_v p_{k,r,v}$ for period $r$. This reduces sensitivity to venue composition, but cannot remove all confounding. The ACL+EMNLP main-volume analysis covers 2017--2025 rather than the full 2016--2025 interval. Length sensitivity uses sentence-level rates and fixed sentence-count strata. Length strata are 1--3, 4, 5, 6, 7, 8, 9 and 10+ sentences; pooled stratum proportions are held fixed across periods.
+
+For reviewed topic--claim associations, Fisher exact tests compare claim distributions, with sparse cells treated as exploratory. Benjamini--Hochberg (BH) correction \cite{bh} addresses multiple comparisons. Corpus-scale analysis separately uses keyword topics and rule-labelled claims, with paper-level bootstrap intervals. These automated results are not independent human-verified measurements.
+\section{Experimental setup and evaluation}
+Topic precision and recall are computed from label-wise true positives (TP), false positives (FP) and false negatives (FN). For a label or aggregated counts, $\Fone=2\mathrm{TP}/(2\mathrm{TP}+\mathrm{FP}+\mathrm{FN})$. Micro-F1 pools counts across labels; macro-F1 averages per-label F1. Claim accuracy is the fraction of all sentences correctly classified, while claim macro-F1 averages F1 for the three reference classes. Failed predictions count as incorrect; per-class scores expose minority-class behavior. Undefined class F1 values are assigned zero; macro-F1 includes all 15 topic labels or all three claim classes.
+
+Models are compared on identical reference items within each evaluation stage. Paired percentile bootstrap confidence intervals use 2,000 resamples, preserving the pairing of model predictions for each sampled item. The reported interval for a difference is obtained from the bootstrap distribution of the paired metric difference. An interval containing zero does not establish a statistically distinguishable difference. Sentence-level resampling does not explicitly account for dependence among sentences from the same paper. The experiments compare strict/fallback threshold decisions, zero/few-shot prompting, random/targeted sampling, venue treatments and length controls. These are component and sensitivity comparisons, not a comprehensive neural-network ablation or hyperparameter search. No additional experiments are claimed.
+\section{Results and analysis}
+\subsection{Language modeling indicators rise across venue treatments (RQ1 and RQ2)}
+\begin{table}[htbp]\centering
+\caption{Later minus earlier period, percentage points of paper-level lexical prevalence. ACL+EMNLP main covers 2017--2025.}\label{tab:temporal}
+\begin{tabular}{lrrrr}\toprule Indicator & Full & Shared & Fixed weights & ACL+EMNLP\\\midrule
+Language modeling & 40.26 & 41.09 & 38.29 & 46.35\\
+Evaluation & 11.98 & 11.70 & 9.48 & 12.80\\
+Reasoning & 10.50 & 10.95 & 9.89 & 13.27\\
+Multimodal & 4.78 & 5.13 & 4.72 & 5.87\\
+Machine translation & $-4.21$ & $-4.38$ & $-3.80$ & $-5.87$\\
+Hedging cues & 7.25 & 7.51 & 6.73 & 5.83\\
+Strong cues & 10.32 & 8.92 & 5.50 & 1.72\\\bottomrule\end{tabular}\end{table}
+Language modeling has the largest observed lexical increase. Evaluation, reasoning and multimodal indicators also increase, while machine translation declines. The directions of these major changes persist across venue treatments. Thirteen of sixteen period tests survive BH correction; summarization, question answering and speech do not. The release markers in Figure~\ref{fig:annual} provide historical context, not evidence of causal effects. The decline of a machine-translation indicator does not establish a decline in the absolute number or quality of translation papers.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{annual_trends.png}\caption{Annual lexical indicators, with release milestones as context only. Paper-level and sentence-level rates have different denominators.}\label{fig:annual}\end{figure}
+Strong-claim cue growth attenuates from 10.32 points to 5.50 under fixed venue weights and 1.72 within ACL and EMNLP main volumes. Hedging-cue growth remains directionally consistent. Average abstract length increases from 6.03 to 6.69 sentences and from 136.34 to 152.67 words. Sentence-level strong and hedging cue rates rise by 1.46 and .93 points, respectively; length-standardized paper-level increases are 7.05 and 5.57 points. Longer abstracts create more opportunities for a paper-level cue match. The sensitivity analysis supports caution about interpreting paper-level increases as changes in rhetorical intent. The full venue comparison is in Appendix B.
+\subsection{Historical evaluation: Gemini leads topic classification (RQ3)}
+\begin{table}[htbp]\centering
+\caption{Historical reference: 64 papers and 128 sentences.}\label{tab:historic}
+\begin{tabular}{lrrrr}\toprule System & Topic micro-F1 & Topic macro-F1 & Claim acc. & Claim macro-F1\\\midrule
+TF--IDF strict & .1905 & .0761 & -- & --\\
+TF--IDF fallback & .4250 & .1901 & -- & --\\
+Rule & -- & -- & .8750 & .6059\\
+Majority & -- & -- & .8828 & .3126\\
+Qwen zero & .3926 & .2701 & .8359 & .6481\\
+Qwen few & .4654 & .3898 & .8828 & .6113\\
+Gemini zero & .6239 & .6471 & .6250 & .4203\\\bottomrule\end{tabular}\end{table}
+Gemini achieves the highest historical topic micro-F1 and macro-F1. Its micro-F1 advantage over TF--IDF fallback is .1989 (95\% CI [.0757,.3272]); neither Qwen setting establishes a corresponding improvement. Qwen zero-shot has the highest observed claim macro-F1, but no LLM is distinguishable from the rule classifier on this small reference. The majority classifier achieves .8828 accuracy despite never predicting either minority class, illustrating the importance of macro-F1. Historical topic failures number 12, 17 and 4 for Qwen zero, Qwen few and Gemini; claim failures number 0, 0 and 10, respectively. The historical confusion matrices are provided in Appendix B.
+\subsection{Expanded evaluation: rules lead claim classification (RQ3)}
+\begin{table}[htbp]\centering
+\caption{Topic classification on 400 papers.}\label{tab:topic}
+\begin{tabular}{lrrr}\toprule System & Micro-F1 & Macro-F1 & Empty/invalid\\\midrule
+TF--IDF strict & .1289 & .0722 & 356\\
+TF--IDF fallback & .3505 & .2262 & 0\\
+Qwen zero & .3287 & .2983 & 68\\
+Qwen few & \textbf{.4000} & \textbf{.4087} & 101\\\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering
+\caption{Claim classification on 700 sentences.}\label{tab:claim}
+\begin{tabular}{lrrrrr}\toprule System & Accuracy & Macro-F1 & Hedged F1 & Neutral F1 & Strong F1\\\midrule
+Rule & \textbf{.9014} & \textbf{.8039} & .8235 & .9391 & .6491\\
+Majority & .8043 & .2972 & 0 & .8915 & 0\\
+Qwen zero & .7343 & .5071 & .2936 & .8382 & .3895\\
+Qwen few & .7886 & .5469 & .2459 & .8745 & .5203\\\bottomrule\end{tabular}\end{table}
+Few-shot Qwen improves topic micro-F1 by 21.7\% relative to zero-shot, and topic macro-F1 by approximately 37.0\%. Claim accuracy increases by 5.43 percentage points. However, the paired interval for Qwen few-shot versus TF--IDF fallback includes zero (Table~\ref{tab:paired}). The rule-based claim classifier exceeds both Qwen settings in macro-F1 under the implemented bootstrap. This is a benchmark-specific comparison, not evidence of a universal advantage of rules over language models.
+\begin{table}[htbp]\centering
+\caption{Paired differences (Qwen minus baseline), 95\% bootstrap intervals.}\label{tab:paired}
+\begin{tabular}{llrr}\toprule Model & Metric & Difference & Interval\\\midrule
+Zero & Topic micro-F1 & $-.0219$ & $[-.0673,.0280]$\\
+Few & Topic micro-F1 & $.0495$ & $[-.0005,.1000]$\\
+Zero & Claim macro-F1 & $-.2968$ & $[-.3543,-.2393]$\\
+Few & Claim macro-F1 & $-.2570$ & $[-.3151,-.1985]$\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{matched_comparison.png}\caption{Expanded matched comparison; whiskers show 95\% bootstrap intervals for individual model scores, not paired differences.}\label{fig:matched}\end{figure}
+\subsection{Sensitivity to decision rules, prompting and sampling}
+The strict TF--IDF decision rule yields 356 empty predictions out of 400 papers. Top-1 fallback eliminates these empty sets and increases micro-F1 from .1289 to .3505, indicating that the fixed threshold is poorly suited to this small training set. This is a decision-rule comparison, not a separately optimized threshold experiment. Few-shot Qwen improves both topic F1 scores while increasing invalid outputs, illustrating a trade-off between label recovery and structured response reliability.
+\begin{table}[htbp]\centering
+\caption{Claim macro-F1 by selection method.}\label{tab:sampling}
+\begin{tabular}{lrr}\toprule System & Random (600) & Targeted (100)\\\midrule
+Rule & .6678 & .5782\\
+Majority & .3164 & .1157\\
+Qwen zero & .4759 & .3682\\
+Qwen few & .5050 & .3659\\\bottomrule\end{tabular}\end{table}
+The rule classifier leads on both subsets. Nevertheless, cue-based targeting may favor it and AI-assisted annotations may also introduce anchoring. The pooled macro-F1 is not a weighted average of subset macro-F1 values because F1 is nonlinear. The random subset is more appropriate for descriptive claim distributions, whereas the targeted subset tests a deliberately altered class mixture.
+\subsection{Error analysis}
+\begin{table}[htbp]\centering
+\caption{Expanded Qwen error counts; topic correctness requires exact set match.}\label{tab:errors}
+\begin{tabular}{lrr}\toprule Category & Zero-shot & Few-shot\\\midrule
+Exact topic match & 72 & 80\\
+Partial topic match & 87 & 101\\
+Incorrect valid topic set & 173 & 118\\
+Invalid or failed topic output & 68 & 101\\
+Correct claim & 514 & 552\\
+Incorrect valid claim & 185 & 148\\
+Failed claim & 1 & 0\\\bottomrule\end{tabular}\end{table}
+Few-shot prompting corrects 34 topic and 60 claim predictions that were incorrect under zero-shot, while introducing 26 topic and 22 claim regressions. Neutral-to-Strong errors decrease from 94 to 37 (60.6\% reduction), but Hedged-to-Neutral errors increase from 62 to 68. Invalid topic outputs increase from 17\% to 25.25\%. Thus, prompting changes the error distribution rather than uniformly improving performance. Historical error analysis identifies taxonomy ambiguity, schema violations and missed implicit strong claims. Saved error fields do not establish the cause of every invalid output. Appendix B contains expanded confusion matrices; Appendix A identifies the saved prediction and error artifacts.
+\subsection{Topic--claim associations do not survive correction (RQ4)}
+Among 600 random reviewed sentences, 90.3\% are Neutral, 5.5\% Hedged and 4.2\% Strong. No tested topic association survives BH correction. Fairness and sentiment have nominal associations (raw $p=.0135$ and $.0365$), but adjusted $p=.2161$ and $.2922$. The period comparison restricted to 2016--2025 is also not significant (29/264 versus 13/108 non-Neutral; raw $p=.8569$). These results indicate insufficient evidence, not proof that all topics have identical claim distributions. Overlapping topic groups and sparse minority classes limit inference.
+
+The corpus-scale automated analysis estimates an overall increase of .28 percentage points in Strong sentences, with decreases for evaluation ($-1.78$) and question answering ($-1.30$), and increases for speech (+1.52) and multimodal (+1.00). These estimates use automated topic and claim assignments and are exploratory, rather than independently verified prevalence estimates. The contextual review and automated corpus analyses answer related but distinct measurement questions. Appendix B provides the reviewed topic--claim heatmap.
+\section{Discussion and limitations}
+\paragraph{Interpretation of temporal evidence.} The strongest evidence concerns lexical topic shifts. Consistency across venue treatments supports the direction of several trends, but not a causal interpretation. Changes in strong-claim cue prevalence are particularly sensitive to publication composition and abstract length. Hedging cues increase more consistently, yet neither lexical cue establishes contextual claim strength. These findings demonstrate why reporting multiple denominators and sensitivity analyses matters when studying research language over time.
+
+\paragraph{Interpretation of model evidence.} The expanded classifier comparison shows that a specialized rule baseline can be competitive against a small instruction model on this benchmark. Few-shot examples improve some topic and claim metrics but increase invalid topic outputs and worsen some minority-class errors. The historical Gemini result is evaluated on a different reference and cannot be ranked directly against expanded Qwen. Low topic F1 and imperfect class coverage constrain the reliability of downstream automated analyses; the traditional topic model is trained on only 50 papers.
+
+\paragraph{Threats to validity.} The primary limitations are uneven historical coverage, imperfect lexical proxies, single-annotator AI-assisted labels, missing independent agreement, rare-class imbalance and targeted sampling that may favor the rule classifier. The draft annotation model identity was not recorded in this report. Dependence between annotation and evaluated models cannot be ruled out. Overlapping topics and within-paper sentence dependence complicate uncertainty estimation; venue controls do not eliminate all confounding. API failures and missing raw invalid responses limit error diagnosis. The findings do not generalize automatically to other scientific domains, LLM sizes or annotation protocols.
+\section{Conclusion and future work}
+We investigated the evolution of NLP research vocabulary and claim language using a large corpus, matched model evaluation and statistical sensitivity checks. Topic indicators shifted toward language modeling, reasoning and evaluation, while apparent strong-claim growth decreased substantially under venue and length controls. On the expanded benchmark, few-shot Qwen improved several metrics but increased invalid topic outputs, and specialized rules achieved higher claim macro-F1. Reviewed topic--claim associations did not survive correction. The project demonstrates that reliable NLP analysis requires more than a single accuracy score: annotation independence, failure accounting, sampling and measurement choices materially affect conclusions.
+
+\paragraph{Lessons learned.} Three practical lessons follow from the experiments. First, the denominator and population must be specified before interpreting a trend: a paper-level cue match and a sentence-level claim label are not interchangeable. Second, evaluation must account for minority classes and invalid outputs, since high accuracy can coexist with poor minority-class recall. Third, a specialized transparent baseline can be more effective than a general-purpose instruction model on a narrowly defined benchmark. These lessons motivate reporting matched comparisons and sensitivity analyses rather than relying on a single headline score.
+
+Future work should prioritize independent double annotation and agreement measurement, contextual claim models, additional training examples for rare topics, paper-clustered uncertainty estimates, alternative temporal boundaries and complete expanded Gemini evaluation when feasible. Improved output validation and raw-response logging would help diagnose errors. These are proposed extensions, not completed experiments.
+\section{Team contributions and reproducibility}
+\paragraph{Individual responsibilities.} The team reports the following division of responsibilities.
+\begin{description}
+\item[Laukik Pawar:] Conceptualized and designed the end-to-end research pipeline, established the technical architecture, and integrated the individual research components into a unified computational framework. Led corpus extraction, data preprocessing, experimental workflow development, expanded model evaluation, statistical validation, technical troubleshooting, reproducibility verification, and final report preparation.
+\item[Shree Shingre:] Developed the topic taxonomy and scientific claim classification guidelines. Contributed to pilot dataset construction, sampling strategies, annotation preparation, reference dataset development, label validation, and analysis of annotation-related challenges.
+\item[Mandar Bavdane:] Developed traditional classification baselines using TF--IDF, logistic regression, and rule-based approaches. Contributed to evaluation metric implementation, comparative model evaluation, classification error analysis, performance interpretation, and experimental documentation.
+\item[Atharva Raut:] Contributed to longitudinal research trend analysis, lexical indicator development, temporal comparison methodology, venue and abstract-length sensitivity analysis, statistical interpretation, result visualization, and research documentation.
+\end{description}
+\paragraph{Reproducibility and disclosure.} The repository (final experiment commit \texttt{4f927f9}) is \url{https://github.com/Laukik-Pawar/NLP-Research-Evolution}. The historical Phase 9 and Phase 10 saved-results analyses were reproduced in a fresh Windows clone on November 27, 2026 (Python 3.13.7); both historical frozen-reference hashes matched. Expanded analyses ran in the working repository, but expanded fresh-clone verification was not performed. The expanded checklist records 27 input and 68 output hashes at the latest reported run. Exact historical raw-corpus regeneration and fresh inference equivalence are not established. Appendix C provides the saved-results commands. AI assistance was used for annotation drafting, code and report preparation; expanded labels were reviewed by Annotator A.
+\FloatBarrier
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{acl} Association for Computational Linguistics. ACL Anthology. \url{https://aclanthology.org/}.
+\bibitem{hall} D. Hall, D. Jurafsky, and C. D. Manning. Studying the History of Ideas Using Topic Models. EMNLP, 2008. \url{https://aclanthology.org/D08-1038/}.
+\bibitem{farkas} R. Farkas, V. Vincze, G. M\'ora, J. Csirik, and G. Szarvas. The CoNLL-2010 Shared Task: Learning to Detect Hedges and their Scope in Natural Language Text. CoNLL, 2010. \url{https://aclanthology.org/W10-3001/}.
+\bibitem{hyland} K. Hyland. \textit{Hedging in Scientific Research Articles}. John Benjamins, 1998.
+\bibitem{bh} Y. Benjamini and Y. Hochberg. Controlling the false discovery rate: a practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society: Series B}, 57(1):289--300, 1995.
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research}, 12:2825--2830, 2011.
+\bibitem{qwen} Qwen Team. Qwen2.5 technical report. arXiv:2412.15115, 2024.
+\bibitem{gemini} Google AI for Developers. Gemini API documentation. \url{https://ai.google.dev/gemini-api/docs}.
+
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Annotation and implementation examples}
+The original prompt templates are stored in \path{scripts/phase5_llm.py} and \path{scripts/phase5_gemini.py}. Item-level reference labels, predictions and error categories are stored in \path{results/phase10/error_analysis_v2_qwen_only/}. Raw invalid responses are not available for every historical failure; no reconstructed raw responses are presented.
+\section{Supporting evaluation figures}
+\begin{figure}[htbp]\centering\includegraphics[width=.86\linewidth]{historical_confusion.png}\caption{Historical claim confusion matrices (128 sentences).}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.86\linewidth]{expanded_confusion.png}\caption{Expanded claim confusion matrices (700 sentences).}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.90\linewidth]{venue_trends.png}\caption{Period changes under four venue treatments.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{topic_claim.png}\caption{Reviewed topic--claim distributions (600 sentences, 300 papers); topic groups overlap.}\end{figure}
+\FloatBarrier
+\section{Saved-results reproduction}
+From the repository root, install the documented requirements in an isolated environment and run the following commands. These use saved predictions and do not require new API calls.
+\begin{verbatim}
+python scripts/phase9_recalculate_metrics.py
+python scripts/phase10_matched_evaluation.py
+python scripts/phase10_topic_claim_analysis.py
+python scripts/phase10_temporal_robustness.py
+python scripts/phase10_error_analysis.py
+python scripts/phase10_matched_evaluation.py --reference v2 --qwen-only
+python scripts/phase10_topic_claim_analysis.py --reference v2
+python scripts/phase10_error_analysis_v2.py
+python scripts/phase10_reproducibility.py
+\end{verbatim}
+The required input files include the cleaned corpus, frozen annotations, saved predictions and any development inputs consumed by the scripts. Submit these together with implementation code as required by the course; confirm redistribution permissions for source data. The README documents repository structure, installation and historical reproduction. The repository should be checked for credentials before distribution.
+\end{document}
